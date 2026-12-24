@@ -1,5 +1,16 @@
 # 选择适合你的安装方式
 
+[打开免注册体验页](https://rookie-developer-pc.github.io/ExamPilot/)，先做一道题，或直接选择自己的 AI。通用指令能复用教学流程，不会自动运行仓库里的 Python 脚本。
+
+## WorkBuddy 桌面端
+
+1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.1.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
+2. 在左侧「专家·技能·连接器」进入「技能」，选择「添加技能 → 上传技能」，选中 ZIP。到「已安装」检查 ExamPilot 是否启用。[官方导入说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+3. 在新对话里选择 ExamPilot，发送「老师只考毛利率。收入 80 万元，成本 60 万元，毛利率等于毛利除以收入。选 1，从头讲，再给我一道题。」
+4. 应看到收入拆分、25% 的计算和一道不附答案的新题。再说「我猜是三分之一」，看它会不会结合新题核对分母。别把猜中的结果算作掌握。
+
+包内的 exampilot 目录含 SKILL.md、五份参考资料与三个可选脚本。元数据按[官方开发规范](https://open.workbuddy.cn/docs/skill)生成，未上架技能市场。客户端环境和权限可能不同。未能导入时，记录版本和错误提示，改用[通用教学指令](ChatGPT/项目指令.txt)。运行 Python 脚本前检查文件和授权目录，PNG 需要 Pillow 和中文字体。只用对话时无需安装依赖。
+
 ## DeepSeek 普通聊天
 
 1. 打开[教学指令原文](ChatGPT/项目指令.txt)，复制全文。文件夹名为 ChatGPT，正文也适用于普通聊天。
@@ -17,11 +28,11 @@
 
 新建项目，在右上角的「项目设置」里展开「说明」或「项目指令」。粘贴[教学指令](ChatGPT/项目指令.txt)，保存后在项目里新建聊天。若只能使用普通聊天，按 DeepSeek 的文字流程操作。项目对话不会自动读取本地程序。[ChatGPT 项目说明](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.0.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
+另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.1.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
 
 ## Claude 与 Kimi Work
 
-下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.0.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
+下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.1.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
 
 - **Claude**　若账号允许使用技能，在 Customize → Skills 中选择上传自定义技能，上传 ZIP 后启用。代码运行和文件工具受账号权限限制。[Claude 官方说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - **Kimi Work**　桌面端通过技能入口导入 ZIP 并启用。看不到技能上传入口时，先用通用对话方式。[Kimi 官方说明](https://www.kimi.com/features/skills)

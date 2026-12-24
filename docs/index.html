@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamPilot · 看懂了，真的会做了吗？</title>
+<meta name="description" content="先用 30 秒试一道题，再把一页笔记变成图解、复习计划和错题练习。">
+<meta property="og:title" content="ExamPilot · 期末复习，先试一道题"><meta property="og:description" content="不用注册，做一道题，看看你掉进了哪个分母陷阱。">
+<meta property="og:image" content="https://rookie-developer-pc.github.io/ExamPilot/preview.png"><meta name="theme-color" content="#f9f8ef"><link rel="icon" href="plane.svg">
+<link rel="stylesheet" href="style.css"><script defer src="prompt.js"></script><script defer src="site.js"></script></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><img src="plane.svg" width="38" height="38" alt="">ExamPilot</a>
+<nav><a href="#start">选平台</a><a href="#feedback">给反馈</a><button id="share" class="line">分享给朋友 ↗</button></nav></div></header>
+<main><section class="wrap hero">
+<div class="intro"><p class="eyebrow"><i></i> 期末复习助手　/　V1.1</p>
+<h1>看懂了，<br><span>真的会做了吗？<svg viewBox="0 0 430 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q183 -4 425 10Q235 4 49 17" fill="#f9c24c"/></svg></span></h1>
+<p class="lead">给 ExamPilot 一页课堂笔记。先看图解，再独立做题。哪一步卡住了，就换一道题专练那一步。</p>
+<div class="actions"><a class="primary" href="#start">用我的 AI 开始 <b>↗</b></a><a href="#quiz" class="inline">先试一道题 ↓</a></div>
+<p class="small">网页体验无需注册 · 不用上传课件</p></div>
+<div class="pad" id="quiz">
+<svg class="clip" viewBox="0 0 39 90" aria-hidden="true"><path d="M32 22v46a13 13 0 0 1-26 0V14a9 9 0 0 1 18 0v49a5 5 0 0 1-10 0V27" stroke="#26634e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div class="quizhead"><span id="round">课堂小测　01 / 02</span><span>财务分析</span></div>
+<h2 id="question">收入 80 万元，成本 60 万元。<br>毛利率是多少？</h2>
+<div id="graph"><div class="bar"><span id="cost">成本 60 万</span><span id="profit">毛利 20 万</span></div><div class="brace"></div><div class="caption" id="income">营业收入 80 万元</div></div>
+<div class="choices" id="answers" aria-label="选择你的答案"></div>
+<div id="explain" aria-live="polite">选一个答案，看看分母该用谁。</div>
+<button id="next" hidden>换一道题复测 →</button>
+<noscript>请启用 JavaScript 体验练习，或直接下载下方的教学指令。</noscript>
+</div></section>
+<div class="tint"><section id="start" class="wrap section">
+<p class="eyebrow"><i></i> 试用指南　/　01</p><h2>在你常用的 AI 里，试一节课</h2>
+<p>选平台和学习方式。我们准备了一段模拟笔记，你也可以换成自己的材料。</p>
+<div class="options" id="platforms" role="group" aria-label="选择 AI 平台"></div>
+<div class="setup"><div><h3>想怎么复习？</h3>
+<div id="modes" role="group" aria-label="学习方式"></div></div>
+<div class="guide"><h3 id="instruction"></h3><p id="steps"></p>
+<div class="sample" id="sample"></div>
+<div class="actions"><button id="copy" class="primary">复制指令和例题</button><a id="open" class="inline" target="_blank" rel="noopener noreferrer">打开 AI ↗</a></div>
+<details id="more"><summary>查看完整指令与其他下载</summary><textarea aria-label="教学指令" id="prompt" readonly rows="6"></textarea>
+<div class="downloads"><button id="only">只复制教学指令</button><a href="downloads/ExamPilot.txt" download>通用 TXT</a>
+<a href="downloads/ExamPilot-WorkBuddy-v1.1.zip" download>WorkBuddy 专用包</a>
+<a href="downloads/university-exam-tutor-v1.1.zip" download>独立 Skill 包</a>
+<a href="downloads/ExamPilot-ChatGPT-v1.1.zip" download>ChatGPT 插件包</a></div></details>
+</div></div>
+<p class="small">本页提供预设练习和使用指令。正式对话在你选择的 AI 里进行，发送课件前请先移除姓名、学号和成绩。</p>
+</section></div>
+<section id="feedback" class="wrap section">
+<div class="feed"><div><p class="eyebrow"><i></i> 体验反馈　/　02</p><h2>下次考试，<br>还会用它吗？</h2>
+<p>试过 <strong id="chosen">ChatGPT</strong> 后，花十秒告诉邀请你的朋友。<br>只在本页生成文字，由你决定发给谁。</p></div>
+<div class="form"><div id="votes" class="options" role="group" aria-label="下次是否愿意使用"><button>愿意</button><button>再看看</button><button>不太愿意</button></div>
+<label for="comment">哪一步最有帮助，或哪里没达到预期？</label>
+<textarea id="comment" rows="3" maxlength="400" placeholder="例如，图看懂了，但练习太简单。请勿填写个人信息。"></textarea>
+<button class="primary" id="send">复制反馈，发给朋友</button></div></div>
+</section></main>
+<footer class="wrap"><span>ExamPilot　/　V1.1</span><a href="ExamPilot-QR.png" download>下载试用二维码 ↓</a><a href="https://github.com/Rookie-developer-pc/ExamPilot">GitHub ↗</a><a href="https://github.com/Rookie-developer-pc/ExamPilot/blob/main/evaluation/25-cases.md">25 个测试场景 ↗</a></footer>
+<div id="note" role="status" hidden></div>
+<dialog id="fallback"><h3>请长按或全选复制</h3><textarea id="manual" aria-label="手动复制内容" rows="8" readonly></textarea><button class="primary" id="close">完成</button></dialog>
+</body></html>

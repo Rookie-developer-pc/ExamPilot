@@ -1,4 +1,4 @@
-"""ExamPilot V1.0 — local text indexing, exam specification and grading."""
+"""ExamPilot — local text indexing, exam specification and grading."""
 import re, math, json, random, argparse, io, zipfile, unicodedata
 from pathlib import Path
 from decimal import Decimal
