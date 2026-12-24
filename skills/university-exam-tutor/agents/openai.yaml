@@ -1,0 +1,4 @@
+interface:
+  display_name: "大学期末复习导师"
+  short_description: "结合老师重点和课件，从头讲解、自定计划或摸底，再逐题纠错复测"
+  default_prompt: "请用 $university-exam-tutor 根据我的课程资料带我复习，先让我选择从头讲、先排计划或先摸底。"

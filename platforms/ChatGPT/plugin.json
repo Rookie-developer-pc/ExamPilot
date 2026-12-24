@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "exampilot",
+  "version": "1.0.0",
+  "description": "按老师的考试范围、题型与分值复习，图解、出题、批改并复测错因。"
+}

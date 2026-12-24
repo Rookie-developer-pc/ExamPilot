@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExamPilot 复习工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#183037;font:15px/1.67 "Microsoft Yahei","PingFang SC",sans-serif}header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 5%;background:white;border-bottom:1px solid #e1e7e6}header b{color:#116557;font:bold 24px Georgia}header select{width:200px;margin-left:auto}main{width:min(1130px,94%);margin:24px auto 100px}nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{margin-bottom:23px;border-bottom:1px solid #d2dbd8}button,select,input,textarea{font:inherit;border-radius:8px;border:1px solid #cbd8d4;padding:9px 12px;color:#213f44;background:#fff;max-width:100%}button{cursor:pointer;font-weight:bold}button:hover{background:#e3f3ef}button:focus-visible{outline:3px solid #dfa556}button.on,.primary{background:#126658;color:white;border-color:#126658}.primary:hover,button.on:hover{background:#0c5248}nav button{border:0;background:none;padding:11px 18px 12px;border-radius:9px 9px 0 0}h1,h2,h3,p{margin:0 0 12px}h1{font-size:28px;line-height:1.4}h2{font-size:19px}h3{font-size:16px}p,small{color:#566d73}small{font-size:13px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}.panel{background:white;border:1px solid #e0e6e2;border-radius:15px;padding:24px;margin-bottom:18px;box-shadow:0 3px 9px #10291804}.banner{background:#103e3a;color:white;border-radius:18px;padding:27px 30px;margin-bottom:18px;display:flex;gap:14px;justify-content:space-between;align-items:center}.banner p,.banner small{color:#c8e1d9;margin-bottom:0}.banner button{background:#f8d897;color:#3e371f;border:none}.banner h1{margin:5px 0}label{display:block;margin:12px 0 5px;font-weight:bold}textarea{display:block;width:100%;resize:vertical}input[type=text]{width:100%}table{width:100%;border-collapse:collapse;margin:12px 0 18px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e3e9e6}th{background:#f4f7f6;color:#45665e}input[type=number]{max-width:110px}details{margin:14px 0}summary{cursor:pointer;color:#136658;font-weight:bold}.pill{display:inline-block;background:#ddf1e9;color:#155d50;border-radius:8px;padding:3px 10px;margin-right:6px;font-size:13px}.bar{background:#e4eae8;display:flex;border-radius:8px;overflow:hidden;min-height:12px;margin:10px 0}.bar span{display:block;background:#198575;color:white;text-align:center}.bar strong{padding:12px 0;text-align:center}.warning{color:#a13d21;background:#fff0df;padding:12px;margin:10px 0;border-radius:8px}#toast{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);padding:12px 20px;max-width:90%;background:#142f35;color:white;border-radius:10px;z-index:5}.item{border-top:1px solid #e1ebe6;padding:15px 0;overflow-wrap:anywhere}.opts{display:flex;flex-wrap:wrap;gap:9px}.opts label{padding:8px 14px;border:1px solid #dbe3e0;border-radius:9px;font-weight:normal}.opts label:has(:checked){border-color:#0d685b;background:#e1f4ef}img{width:100%;height:auto}section{min-width:0}.txt{white-space:pre-wrap;word-break:break-word}.space{margin-top:16px}#paperActions{position:sticky;bottom:0;background:#fffffff2;padding:12px;border-top:1px solid #cdded7}button:disabled{opacity:.45;cursor:wait}#sourceList{max-height:390px;overflow:auto}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.panel,.banner{padding:17px}.banner{display:block}.banner button{margin-top:16px}header{gap:9px}header select{width:155px}nav{gap:2px}nav button{font-size:14px;padding:9px}h1{font-size:22px}main{margin-top:15px}}
+</style></head><body><header><b>ExamPilot</b><small>本机复习工作台</small><select id="courses" onchange="switchTo(this.value)"></select><button onclick="newCourse()">新建课程</button></header>
+<main><nav id="nav"></nav><div id="stage"></div></main><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+let state,course='财务分析示例',paper,tab=0,timer,dirty=false;
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',5400)}
+window.onunhandledrejection=e=>toast(e.reason.message||e.reason);
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+async function api(op,params={}){
+ const res=await fetch('/'+op,{method:'POST',headers:{'X-Study':'__TOKEN__','Content-Type':'application/json'},body:JSON.stringify({course,...params})});
+ if(!res.ok)throw Error((await res.json()).error);
+ return op=='export'?res.blob():res.json()
+}
+function leave(){return !dirty||confirm('还有未保存的内容。确定离开？')}
+async function switchTo(c){if(!leave()){$('courses').value=course;return}course=c;dirty=false;paper=null;await refresh();show(0)}
+async function refresh(){state=await api('state');$('courses').innerHTML=state.courses.map(c=>'<option>'+esc(c)+'</option>').join('');$('courses').value=course}
+function newCourse(){const c=prompt('请输入课程与学期，例如「期末 / 操作系统」');if(c?.trim())switchTo(c.trim())}
+function show(i){if(!leave())return;dirty=false;tab=i;$('nav').innerHTML=['课程与考试','讲解与计划','模拟答卷','进度与复测'].map((v,n)=>'<button class="'+(n===i?'on':'')+'" onclick="show('+n+')">'+v+'</button>').join('');[setup,study,exam,progress][i]();scrollTo(0,0)}
+const config=()=>state.config;
+function setup(){let c=config(),demo=course==='财务分析示例';
+$('stage').innerHTML=`<div class="banner"><div><small>${demo?'原创练习　/　先用一份 20 分小卷试试':'课程资料　/　保存在本机'}</small><h1>${esc(course)}</h1><p>${c.pages.length} 个资料片段　 ${state.history.length} 份答卷　 ${state.weak.length} 个待复测考点</p></div><button onclick="show(1)">查看学习计划</button></div>
+<div class="grid"><section><div class="panel"><h2>课堂资料</h2><p>添加老师的考试通知、笔记或课件。附件只提取文字，扫描件和公式图请另核对。</p>
+<input type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md" id="uploads"><label>课堂笔记</label><textarea id="notes" rows="3" placeholder="可直接粘贴老师的原话">${esc(c.notes)}</textarea>
+<label>本次复习范围</label><input id="topics" type="text" value="${esc(c.topics)}" placeholder="多个考点用顿号分开">
+<div class="row space"><button class="primary" id="save" onclick="save()">保存课程与附件</button><small>一次不超过 30 MB</small></div></div>
+<div class="panel"><h2>资料索引</h2><div class="row"><input id="query" placeholder="按关键词定位讲义"><button onclick="findPages()">查找</button></div>
+<div id="sourceList"></div></div></section>
+<section><div class="panel"><h2>老师的题型与分值</h2><p>从已保存的本次通知提取候选行，逐行核对。不要混入往年卷。选做或不等分题由对话版处理。</p>
+<div class="row"><select id="origin">${[...new Set(c.pages.map(x=>x.source.split(' · ')[0]))].map(x=>'<option>'+esc(x)+'</option>').join('')}</select><button onclick="extract()">提取题型</button></div>
+<label>每行一类题</label><textarea id="rules" rows="4" placeholder="单选 3 题，每题 2 分&#10;计算 2 题，每题 7 分">${esc(c.rules)}</textarea>
+<div class="row space">老师规定总分 <input id="total" type="number" min="0" step="0.01" value="${esc(c.total)}" placeholder="未知留空"><button onclick="checkRules()">复算</button></div><div id="calc"></div>
+<button class="primary" onclick="save(true)">保存并去组卷</button></div>
+<div class="panel"><h2>运行方式</h2><p>${state.model?'本机模型 '+esc(state.model):'离线模式。示例课可自动组卷，其他课程可复制出题要求到 ChatGPT，再导入题库。'}</p><small>不发送资料到云端，导入外部模型前请先脱敏。</small></div></section></div>`;
+$('stage').oninput=e=>{if(e.target.id!=='query')dirty=true};listPages(c.pages);if(c.rules)checkRules()}
+function listPages(p){$('sourceList').innerHTML=p.length?p.map(x=>'<div class="item"><small>'+esc(x.source)+'</small><div class="txt">'+esc(x.text||'此页未提取到文字，请核对原图')+'</div></div>').join(''):'<p>暂无匹配的文字。</p>'}
+async function findPages(){let q=$('query').value.trim();listPages(q?await api('search',{query:q}):config().pages)}
+function fileToData(file){return new Promise((resolve,reject)=>{const r=new FileReader;r.onload=()=>resolve({name:file.name,bytes:r.result.split(',')[1]});r.onerror=reject;r.readAsDataURL(file)})}
+async function save(go=false){const files=[...$('uploads').files];if(files.reduce((n,f)=>n+f.size,0)>30000000)throw Error('请分批导入');let form={files:await Promise.all(files.map(fileToData))};for(const k of ['rules','total','topics','notes'])form[k]=$(k).value;
+state=await api('save',form);dirty=false;await refresh();toast('已保存到本机');if(go){const spec=await api('spec',form);if(spec.errors.length){show(0);return}show(2)}else show(0)}
+async function extract(){let rows=await api('extract',{source:$('origin').value});if(!rows.length)return toast('当前文档未发现常见题型行，请手填');if($('rules').value&&!confirm('将替换当前输入框，保存前仍可修改。继续？'))return;$('rules').value=rows.join('\n');dirty=true;checkRules()}
+async function checkRules(){let x=await api('spec',{rules:$('rules').value,total:$('total').value});if(!$('calc'))return;$('calc').innerHTML=`<table><tr><th>题型</th><th>题数</th><th>每题</th><th>小计</th></tr>${x.items.map(s=>'<tr><td>'+esc(s.type)+'</td><td>'+s.n+'</td><td>'+s.each+'</td><td>'+s.subtotal+'</td></tr>').join('')}<tr><td>已列合计</td><td>${x.count}</td><td></td><td>${x.total} 分</td></tr></table>${x.errors.map(m=>'<div class="warning">'+esc(m)+'</div>').join('')}`}
+function study(){$('stage').oninput=null;$('stage').innerHTML=`<div class="grid"><section><div class="panel"><h2>按材料提问</h2><p>${state.model?'在本机模型中结合课堂片段回答。':'将问题和相关片段整理成一段文字，核对后可手动发到你的 ChatGPT 课程项目。'}</p>
+<textarea id="ask" rows="3">从头讲第一个考点，先用图解释，再考我一道。</textarea><button class="primary space" onclick="ask()">${state.model?'提问':'整理提问材料'}</button><div id="reply" class="txt space"></div></div>
+<div class="panel"><h2>图解示例</h2><div class="row"><button onclick="draw(0)">毛利率</button><button onclick="draw(1)">前趋关系</button><button onclick="draw(2)">等待状态</button></div><div id="fig" class="space"></div></div></section>
+<section class="panel"><h2>本次复习时间</h2><div class="row"><input type="number" min="5" max="1440" id="minutes" value="60">分钟<button onclick="makePlan()">重新安排</button></div><p class="space">按已保存范围和历次失分安排先后，时间不够时优先保留订正与薄弱点。</p><div id="plan"></div></section></div>`;draw(0);if(config().topics&&config().pages.length)makePlan()}
+function draw(n){$('fig').innerHTML=n?'<img alt="前趋图" src="'+(n===1?'flow':'wait')+'.png"><p>'+(n===1?'收入与成本可以分别核对。':'两项都完成后才能汇总。')+'</p>':'<p>示例收入 80 万元。拖动滑块改变成本。</p><input type="range" min="0" max="80" value="60" oninput="ratio(this.value)"><div id="ratio"></div>';if(!n)ratio(60)}
+function ratio(cost){let pct=cost/80*100;$('ratio').innerHTML=`<div class="bar"><strong style="background:#d2e1e9;width:${pct}%"></strong><strong style="background:#168675;width:${100-pct}%"></strong></div>成本 ${cost} 万元　毛利 ${80-cost} 万元<br>毛利率 = (${80} − ${cost}) ÷ 80 = <b>${100-pct}%</b>`}
+async function ask(){let a=await api('ask',{ask:$('ask').value});$('reply').textContent=a.reply||a.prompt}
+async function makePlan(){let a=await api('plan',{minutes:$('minutes').value});$('plan').innerHTML=a.map(x=>'<div class="item"><span class="pill">'+x.minutes+' 分钟</span>'+esc(x.topic)+'<div>'+x.task+'</div></div>').join('')}
+function historyList(){return state.history.map(p=>'<div class="item"><button onclick="openPaper('+p.id+')">卷 '+p.id+'　'+(p.closed?'看批改':'继续答题')+'</button>　'+p.n+' 题　'+esc(p.time)+'</div>').join('')||'<p>还没有试卷。</p>'}
+function exam(){$('stage').oninput=null;$('stage').innerHTML=`<div class="grid"><section class="panel"><h2>按已保存的题型生成试卷</h2><p class="txt">${esc(config().rules||'先在课程页设置题型。')}</p><div class="row">${course==='财务分析示例'?'<button id="generate" class="primary" onclick="generate()">生成示例卷</button>':''}${state.model?'<button onclick="generate(1)">本机模型出卷</button>':''}</div>
+<label><input type="checkbox" id="retest"> 只复测已有薄弱点</label>
+<details ${course==='财务分析示例'?'':'open'}><summary>使用课程材料生成自定义题库</summary><p>生成出题指令后，检查摘录并发给有权处理材料的 AI。将返回的 JSON 数组粘贴至下方。题库含答案，建议由同学或老师代为导入。</p>
+<button onclick="getPrompt()">整理出题指令</button><textarea id="prompt" readonly rows="5" placeholder="待复制的指令"></textarea>
+<label>题库 JSON</label><textarea id="bank" rows="4" placeholder='粘贴题库数组'></textarea><button class="space" onclick="generate(0,true)">校验并导入</button></details>
+<p class="space">客观题按答案匹配，主观题交卷后核分。给分规则与老师不一致时，可在交卷后人工修订。</p></section><section class="panel"><h2>历史试卷</h2>${historyList()}</section></div>`}
+async function getPrompt(){$('prompt').value=(await api('prompt',{retest:$('retest').checked})).prompt;$('prompt').select()}
+async function generate(ai=0,imp=false){if(imp&&!$('bank').value.trim())throw Error('请先粘贴 JSON 题库');paper=await api('generate',{ai,bank:imp?$('bank').value:'',retest:$('retest').checked});await refresh();drawPaper()}
+async function openPaper(id){paper=await api('open',{id});drawPaper()}
+function drawPaper(){dirty=false;let p=paper,closed=p.closed,s=p.score;
+$('stage').innerHTML=`<div class="banner"><div><small>卷 ${p.id}　/　${p.questions.length} 题　/　满分 ${p.spec.total} 分</small><h1>${closed?'已核 '+s.earned+' / '+s.graded+' 分，待核 '+s.pending+' 题':'模拟答卷'}</h1><p>${closed?'按老师细则复核，空白核分框沿用自动结果。':'可暂存或改答。交卷后，未答题按零分计算。'}</p></div><section class="panel"><div class="row"><button id="word" onclick="downloadFile('paper')">Word 试卷</button>${closed?'<button id="key" onclick="downloadFile(\'key\')">答案册</button><button id="pdf" onclick="downloadFile(\'pdf\')">速记 PDF</button>':''}</div>
+${p.questions.map((q,i)=>{let a=p.answers[q.id]||'',ch=q.type==='判断'?['对','错']:q.choices.map((_,i)=>'ABCDEFGH'[i]);
+return `<div class="item"><span class="pill">${esc(q.type)}　${q.points} 分</span><h3 class="space">${q.id}. ${esc(q.stem)}</h3>
+${ch.length?'<div class="opts">'+ch.map((l,j)=>'<label><input type="'+(q.type==='多选'?'checkbox':'radio')+'" name="q'+q.id+'" value="'+l+'" '+(a.includes(l)?'checked ':'')+(closed?'disabled':'')+'> '+l+' '+esc(q.choices[j]||'')+'</label>').join('')+'</div>':'<textarea name="q'+q.id+'" '+(closed?'readonly':'')+' rows="2">'+esc(a)+'</textarea>'}
+${closed?`<p class="space">参考答案　${esc(q.answer)}　　${esc(q.why)}</p><small>${esc(q.source)}　 /　${esc(q.topic)}</small>
+<div class="row"><b>${s.rows[i].mark??'待核'} / ${q.points}</b>　${s.rows[i].way} ${a?'<input type="number" step="0.01" min="0" max="'+q.points+'" placeholder="人工核分" id="mark'+q.id+'" value="'+esc(p.manual[q.id])+'">':''}</div>`:''}</div>`}).join('')}
+<div id="paperActions" class="row">${closed?'<button id="review" class="primary" onclick="storePaper(\'review\')">保存核分</button>':'<button id="store" onclick="storePaper(\'store\')">只暂存</button><button class="primary" id="submit" onclick="storePaper(\'submit\')">最终交卷</button>'}<button onclick="show(2)">返回列表</button></div></section>`;
+$('stage').oninput=()=>dirty=true;scrollTo(0,0)}
+async function storePaper(op){let answers={},manual={};if(op==='submit'&&!confirm('交卷后不可再改答，确认交卷？'))return;
+for(const q of paper.questions){let id=q.id;if(op==='review'){if($('mark'+id))manual[id]=$('mark'+id).value;continue}
+let sel='[name=q'+id+']';answers[id]=document.querySelector('textarea'+sel)?.value.trim()??Array.from(document.querySelectorAll(sel+':checked')).map(e=>e.value).join('')}
+paper=await api(op,{id:paper.id,answers,manual});dirty=false;await refresh();if(op!=='store')drawPaper();toast(op==='store'?'原答已暂存，可以继续修改。':'已更新答卷')}
+async function downloadFile(kind){let blob=await api('export',{id:paper.id,kind});let u=URL.createObjectURL(blob);let a=document.createElement('a');a.href=u;a.download='ExamPilot-'+paper.id+'-'+kind+(kind==='pdf'?'.pdf':'.docx');a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function progress(){$('stage').oninput=null;$('stage').innerHTML=`<div class="grid"><section class="panel"><h2>各考点答题情况</h2><p>按已核分题目计算满分比例。普通卷答对保留复测标记，专项复测通过后才解除。</p>
+${Object.entries(state.stats).map(([k,v])=>`<div class="item"><b>${esc(k)}</b>　${v.weak?'<span class="pill">待复测</span>':''}<div class="bar"><span style="width:${v.done?100*v.full/v.done:0}%"></span></div>满分 ${v.full} / 已核 ${v.done} 题　待核 ${v.pending}　累计失分 ${v.lost}</div>`).join('')||'暂无已交试卷。'}
+<div class="row space"><button onclick="show(1)">按薄弱点排计划</button><button onclick="show(2);$('retest').checked=true">去出复测卷</button></div></section><section class="panel"><h2>本课程试卷</h2>${historyList()}</section></div>`}
+switchTo(course);
+</script></body></html>
