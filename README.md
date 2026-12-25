@@ -4,9 +4,17 @@
 
 <p align="center"><strong>把一页课件变成一节能听懂、能动手、能查出错因的复习课。</strong></p>
 
-<p align="center"><a href="https://rookie-developer-pc.github.io/ExamPilot/"><strong>先做一道题 ↗</strong></a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#start">选择你的 AI</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.1.zip">下载 WorkBuddy 版</a>　·　<a href="platforms/README.md">安装指南</a></p>
+<p align="center"><a href="https://rookie-developer-pc.github.io/ExamPilot/"><strong>打开 ExamPilot ↗</strong></a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#practice">先练一道题</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.2.zip">下载 WorkBuddy 版</a>　·　<a href="platforms/README.md">安装指南</a></p>
 
-[![点图试做毛利率小测。网站无需注册或上传课件。](docs/preview.png)](https://rookie-developer-pc.github.io/ExamPilot/)
+[![六个复习任务，八个 AI 入口。点图开始。](docs/preview-v1.2.png)](https://rookie-developer-pc.github.io/ExamPilot/)
+
+## 三步开始，不用安装
+
+1. 选一个任务和常用 AI。没有材料就点「用例题试试」，每个任务都有一份配套示例。
+2. 点「复制并打开」，在目标平台的新对话里粘贴发送。用自己的资料时，在目标平台附上课件或题目。
+3. 先做一道题，再看反馈。手机已装 AI 应用时也可以「只复制指令」，切换到应用再粘贴。
+
+网页免费，无需 API 密钥，不把输入放进跳转网址。第三方平台可能需要登录或有额度限制。浏览器不允许复制时可手动全选。微信打不开时可换系统浏览器，或请邀请人转发[单文件离线版](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-Offline-v1.2.html)。离线可组装指令、练样题，在线 AI 对话仍需联网。
 
 ## 明天考试，今晚只剩 35 分钟
 
@@ -17,8 +25,9 @@
 | 这章没听懂 | **1，从头讲。** 我看不懂图里的两条箭头。 | 先看一幅例题图，跟着读图，再独立做一道新题。 |
 | 课件太多来不及 | **2，排计划。** 只剩 35 分钟，跳过定义。 | 按老师的范围安排任务，留出订正时间。中途可以改。 |
 | 看答案觉得都会 | **3，先摸底。** 一次问我一道，先别说答案。 | 默认三道短题。猜对也会再核实，错在哪一步就换题练哪一步。 |
-
-**手边没课件？** [用网页上的模拟笔记开始](https://rookie-developer-pc.github.io/ExamPilot/#start)。选择一个平台和学习方式，复制后粘贴到自己的 AI 里。无需配置 API 密钥。
+| 想按老师的要求练 | **模拟考试。** 单选 3 题各 2 分，计算 2 题各 7 分。 | 先核对 20 分的总分，分批记录作答，交卷再批。 |
+| 同类题反复错 | **错题复测。** 算净资产收益率，我只用了期末数。 | 带上原题和原答，先定位偏差，再换条件验证。 |
+| 进考场前只剩 10 分钟 | **考前速记。** 只整理笔记中的易混公式。 | 做一页要点，列出使用条件、易错点与自检方法。 |
 
 ## 看一段图解课
 
@@ -51,26 +60,29 @@
 
 ## 选一个平台
 
+八个入口均可复制文字指令。WorkBuddy 打开官网，Codex 打开网页入口，使用桌面客户端时请手动切换。下表还列出可选的长期安装方式。
+
 | 平台 | 推荐用法 | 本次验证范围 |
 | --- | --- | --- |
-| WorkBuddy | [专用 ZIP](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.1.zip) → 技能 → 添加技能 → 上传技能 | 包结构、绘图、核分与进度脚本已验，客户端导入待验证 |
+| WorkBuddy | [专用 ZIP](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.2.zip) → 技能 → 添加技能 → 上传技能 | 包结构、绘图、核分与进度脚本已验，客户端导入待验证 |
 | ChatGPT | 在项目「说明」粘贴[教学指令](platforms/ChatGPT/项目指令.txt) | 教学指令已试用，另附插件包 |
-| DeepSeek | 新对话先发通用指令和课堂笔记 | 网页复制已验，模型表现待实测 |
+| DeepSeek、豆包、Kimi | 新对话先发通用指令和课堂笔记 | 网页复制已验，模型表现待实测 |
 | Gemini | 保存为 Gem，或在新对话粘贴通用指令 | 网页复制已验，模型表现待实测 |
-| Claude、Kimi Work | 从技能入口导入[独立 Skill 包](https://rookie-developer-pc.github.io/ExamPilot/downloads/university-exam-tutor-v1.1.zip) | 包结构已验，客户端导入待验证 |
+| Claude、Kimi Work | 从技能入口导入[独立 Skill 包](https://rookie-developer-pc.github.io/ExamPilot/downloads/university-exam-tutor-v1.2.zip) | 包结构已验，客户端导入待验证 |
 | Codex | 安装 [university-exam-tutor](skills/university-exam-tutor)，用 `$university-exam-tutor` 调用 | 已试用，脚本通过本地测试 |
 
-[按平台查看完整步骤](platforms/README.md) · [下载通用教学指令](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot.txt) · [V1.1 发布说明](CHANGELOG.md)
+[按平台查看完整步骤](platforms/README.md) · [下载通用教学指令](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot.txt) · [V1.2 发布说明](CHANGELOG.md)
 
 ## 想找朋友试用？
 
-直接发 **https://rookie-developer-pc.github.io/ExamPilot/** 或转发[这张二维码](docs/ExamPilot-QR.png)。第一轮不用做完 25 个测试。
+发 [试用链接](https://rookie-developer-pc.github.io/ExamPilot/) 或[二维码](docs/ExamPilot-QR.png) 即可。建议每位朋友任选一个任务。试完后私下问一句「哪一步最有帮助，或者哪里最卡？」学生页面没有问卷，不读取对话，也不会自动上报。
 
-1. 先在网页答一道题，看看换题后能不能做对。
-2. 在自己的 AI 里用一个模拟场景，再换成手边的一页笔记。观察它会不会提前说答案。
-3. 在页面底部选择下次还愿不愿意用，写下最有帮助或最卡的一步，复制后私发给邀请人。
+### 整理人如何跟进
 
-网页上的例题按预设逻辑判分，正式对话在所选 AI 平台进行。网页没有答卷收集接口，也不会自动发送反馈。
+1. 先征得对方明确同意，说明只把这条意见去掉身份信息后保存在本地，用于改进。未获同意就不录入。不要复制整段聊天、课件、姓名或成绩。
+2. 在电脑上用浏览器打开仓库中的[本地反馈整理工具](evaluation/反馈整理.html)（下载原文件后打开）。逐条确认授权，填入简短复述。工具按关键词归类，可以人工纠正。简单检查无法识别所有个人信息。
+3. 关闭前导出 JSON 备份，下次打开空白工具再导入。CSV 含去标识明细，Markdown 汇总只含统计和复测建议。所有导出文件请留在私人目录。撤回时移除对应条目，更新备份并妥善处理旧副本。
+4. 条数不等于人数。按分类核实高频问题，优先复现提前泄题、核分错误或入口不可用，再决定是否改动 Skill。工具不会训练模型或自动改写规则。
 
 <details>
 <summary><strong>开发者与进阶用户 · 本地工作台、测试和打包</strong></summary>
@@ -86,6 +98,9 @@ python -m pip install -r app/requirements.txt PyYAML
 python tests/test_skill.py
 python tests/test_app.py
 python tests/check_release.py
+python tests/build_offline.py
+node tests/site.cjs
+node tests/feedback.cjs
 python skills/university-exam-tutor/scripts/examcore.py grade examples/财务小卷.json
 ```
 

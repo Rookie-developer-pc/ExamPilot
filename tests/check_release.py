@@ -12,14 +12,14 @@ files = ['SKILL.md', 'agents/openai.yaml', 'references/exam.md', 'references/tea
          'scripts/examcore.py', 'scripts/precedence.py', 'scripts/progress.py']
 native = {slug+'/'+p: (base/p).read_bytes() for p in files}
 manifest = (root/'platforms/ChatGPT/plugin.json').read_bytes()
-assert json.loads(manifest)['version'] == '1.1.0'
+assert json.loads(manifest)['version'] == '1.2.0'
 plugin = {'plugin.json': manifest, **{'skills/'+k:v for k,v in native.items()}}
 wb = (root/'platforms/WorkBuddy/header.md').read_text('utf8').strip()
 meta = yaml.safe_load(wb.split('---')[1])
 for key in ['display_name', 'display_name_en', 'description', 'description_zh',
             'description_en', 'author', 'examples_zh', 'examples_en']:
     assert meta[key], key
-assert meta['name'] == 'exampilot' and meta['version'] == '1.1.0'
+assert meta['name'] == 'exampilot' and meta['version'] == '1.2.0'
 body = (base/'SKILL.md').read_text('utf8').split('---',2)[2]
 body = re.sub(r'\[([^\]]+)\]\((references/[^)]+)\)', r'\1 @\2 ', body)
 workbuddy = {'exampilot/'+p:(base/p).read_bytes() for p in files
@@ -39,7 +39,7 @@ def emit(path, data):
 
 downloads = root/'docs'/'downloads'
 for name, members in [(slug, native), ('ExamPilot-ChatGPT', plugin), ('ExamPilot-WorkBuddy', workbuddy)]:
-    path = root/'dist'/(name+'-v1.1.zip')
+    path = root/'dist'/(name+'-v1.2.zip')
     if '--build' in sys.argv and not path.exists():
         path.parent.mkdir(exist_ok=True)
         with ZipFile(path, 'x') as archive:

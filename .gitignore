@@ -23,3 +23,8 @@ attempt-*.json
 *.pdf
 *.docx
 .DS_Store
+
+# Private, locally exported trial records
+ExamPilot-feedback-*.json
+ExamPilot-feedback-*.csv
+ExamPilot-feedback-*.md

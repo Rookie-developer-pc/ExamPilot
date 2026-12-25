@@ -13,7 +13,7 @@ examples_en:
   - Explain gross margin with a diagram using my notes, then quiz me.
   - Build a 35-minute revision plan for process states, including corrections.
   - Quiz me on ROE using average equity, one question at a time.
-version: "1.1.0"
+version: "1.2.0"
 author: Rookie-developer-pc
 ---
 

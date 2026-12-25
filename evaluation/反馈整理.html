@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamPilot · 本地反馈整理</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1060px;padding:32px 5%;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:#173e36;background:#f8f8ef}h1,h2,p{margin:0 0 12px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:21px}small,p{color:#47665c}small{display:block}header{display:flex;align-items:center;justify-content:space-between;font-weight:bold;margin:0 0 34px}header span{font-size:13px;background:#dcebe1;border-radius:18px;padding:4px 14px}section{background:white;padding:24px;border:1px solid #c1d2c2;border-radius:16px;margin:20px 0}label{display:block;font-weight:600;margin:8px 0}textarea,select,input,button{font:inherit;color:inherit}select,textarea,button,.file{border:1px solid #98b3a4;border-radius:9px;padding:8px 12px;background:white}select{max-width:100%}textarea{resize:vertical;width:100%;display:block;margin:10px 0}button,.file{cursor:pointer;font-weight:600;font-size:14px}button:hover,.file:hover{background:#e7f0e5}button:disabled{opacity:.5;cursor:not-allowed}.strong{color:white;background:#16583f}.strong:hover{background:#103628}.bar,.tags{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{margin:14px 0}input[type=checkbox]{accent-color:#16583f;width:18px;height:18px;vertical-align:middle}#result{font-size:15px;color:#834519;font-weight:bold}#summary div{border-left:4px solid #e4b64e;padding-left:12px;margin-top:12px}article{border-top:1px dashed #92ad9b;margin:20px 0 0;padding:15px 0 0}article p{overflow-wrap:anywhere;white-space:pre-wrap}article small{margin-bottom:6px}summary{cursor:pointer;font-weight:bold}.file input{display:block;width:100%;max-width:260px}a{color:#164e3b}#count{font-size:15px;color:#557567}#changed{color:#9b4428}@media(max-width:520px){body{padding:20px 4%}section{padding:15px}h1{font-size:27px}}
+</style></head><body>
+<header>ExamPilot　V1.2 <span>仅供整理人使用 · 离线可用</span></header>
+<h1>把同学的反馈变成测试清单</h1>
+<p>先私下询问同学。只记录明确同意用于改进的意见，不粘贴整段聊天。这里没有联网接口，关闭前请导出备份。</p>
+<details><summary>怎么向同学征求同意？</summary><p>“哪一步最有帮助，或者哪里最卡？如果你同意，我会去掉个人信息，只把这条意见记在本地，用来改进 ExamPilot。不同意也完全没关系，之后想撤回随时告诉我。”</p></details>
+<section>
+<h2>记录一条意见</h2>
+<label><input id="yes" type="checkbox" autocomplete="off"> 对方已明确同意这条意见用于改进，我已移除可识别信息</label>
+<div class="bar"><select id="platform" aria-label="平台"></select><select id="mode" aria-label="复习功能"></select></div>
+<label for="text">简短复述同学的意见</label>
+<textarea id="text" disabled rows="3" autocomplete="off" maxlength="400" placeholder="例如，模拟考试还没有交卷，就提前给出了正确答案。"></textarea>
+<small>关键词只用于建议分类。手机号、邮箱、链接或疑似身份信息会拦截，请再人工复核。</small>
+<div class="bar"><button id="suggest" disabled>建议分类</button><select id="category" aria-label="分类"></select><button class="strong" id="add" disabled>整理并加入</button></div>
+<div role="status" id="result"></div>
+</section>
+<section>
+<h2>下一版优先复查什么？　<span id="count"></span></h2>
+<small>按意见条数分组，非独立人数。先复核错判、泄题和无法使用，再看频次。复查建议需人工验证，不会自动修改 Skill。</small>
+<div id="summary"></div>
+</section>
+<section>
+<h2>本地记录</h2>
+<p id="changed"></p>
+<div class="bar"><button class="strong" id="save">导出备份 JSON</button><button id="csv">导出 CSV 明细</button><button id="report">导出汇总与复测建议</button></div>
+<details><summary>继续上次整理</summary>
+<p>请在空白页导入本工具导出的备份，不能和当前列表混用。请勿导入他人文件。</p>
+<label><input id="importYes" type="checkbox" autocomplete="off"> 已确认备份内每条授权仍有效</label><input type="file" id="file" accept=".json" disabled><div id="importMsg" role="status"></div></details>
+<small>文件请留在私人目录，勿提交 GitHub。撤回时移除对应记录，另存新备份并自行处理旧副本。</small>
+<div id="list"></div>
+</section>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const rules=[
+ ['提前泄题',/提前.*(答案|给出|判分|提示)|泄题|没交卷.*(答案|批改)|未交.*判|直接.*答案/,'先暂存答案，再改答一次。检查最终交卷前有无提示或判分。'],
+ ['核分与准确性',/算错|错判|误判|分值|分数|扣分|给分|分数不对|总分|批改|评分|不准确|答案错|公式错|幻觉|编造/,'对照老师原题独立复算，补充分值冲突和主观题未核案例。'],
+ ['访问与跳转',/打不开|跳转|复制|微信|安装|下载|粘贴|链接|进不去|导入|闪退/,'用同一平台重试复制、手动粘贴和离线入口。记录出错的步骤。'],
+ ['图解与表达',/图解|图示|配图|画图|图表|箭头|太抽象|太长|看不懂|听不懂|讲解|术语/,'检查图是否直接可见，再追问一次，看能否换个角度讲。'],
+ ['计划与时间',/时间|分钟|计划|安排|冲刺|复习顺序/,'试把 60 分钟改成 35 分钟，核对总量与订正时间。'],
+ ['练习与错因',/练习|题目|错题|难度|太难|太简单|换题|变式|摸底|复测/,'核对是否一次一题，变式能否区分原来的错误方法。'],
+ ['资料与范围',/课件|资料|范围|教材|页码|附件|题型|原文/,'用单页材料和相互冲突的新旧通知验证来源与覆盖边界。'],
+ ['值得保留',/满意|好用|很清楚|有帮助|方便|喜欢|讲得好/,'保留有效做法，把正面案例加入回归测试。'],
+ ['待人工判断',/.*/,'阅读去标识后的意见，明确出现问题的步骤和预期。']
+];
+const platforms=['平台未说明','DeepSeek','豆包','Kimi','ChatGPT','Gemini','Claude','WorkBuddy','Codex','其他平台'];
+const modes=['功能未说明','图解教学','复习计划','考前摸底','模拟考试','错题复测','考前速记'];
+const tags=rules.map(r=>r[0]),auto='按关键词分类';
+let rows=[],dirty=false;
+function el(name,content){const node=document.createElement(name);node.textContent=content;return node;}
+function fill(select,items){items.forEach(x=>select.add(new Option(x,x)));}
+fill($('platform'),platforms);fill($('mode'),modes);fill($('category'),[auto,...tags]);
+function gate(){
+ const locked=!$('yes').checked;
+ for(const id of ['platform','mode','category','text','suggest','add'])$(id).disabled=locked;
+ if(locked){$('text').value='';$('category').selectedIndex=$('mode').selectedIndex=$('platform').selectedIndex=0;}
+}
+$('yes').onchange=()=>{gate();$('result').textContent='';};
+function safe(t){
+ return typeof t==='string'&&t.trim().length>0&&t.length<=400&&!/(?:\d[\s-]*){7,}|@|https?:\/\/|学号|姓名|手机号|身份证|微信号|住址|邮箱|[\u0000-\u0008]/i.test(t);
+}
+function classify(commit){
+ if(!$('yes').checked)return;
+ const note=$('text').value.trim();
+ if(!safe(note)){$('result').textContent='请提供简短的去标识意见，检查并去掉身份信息、号码和链接。';return;}
+ const suggested=rules.find(r=>r[1].test(note))[0];
+ if(!commit){$('category').value=suggested;$('result').textContent='建议归入「'+suggested+'」，可手动更正。';return;}
+ const category=$('category').value===auto?suggested:$('category').value;
+ if(rows.length>=3000){$('result').textContent='已满 3000 条，请备份后另开一页。';return;}
+ rows.push({consent:true,platform:$('platform').value,mode:$('mode').value,category,note});
+ $('yes').checked=false;gate();dirty=true;render();
+ $('result').textContent='已加入「'+category+'」。下一条需重新确认授权。';
+}
+$('suggest').onclick=()=>classify(false);$('add').onclick=()=>classify(true);
+function groups(){
+ return rules.map(([name,,action],index)=>({name,action,priority:index<3,count:rows.filter(x=>x.category===name).length}))
+ .filter(x=>x.count).sort((a,b)=>Number(b.priority)-Number(a.priority)||b.count-a.count);
+}
+
+function render(){
+ $('count').textContent=rows.length+' 条';
+ $('changed').textContent=dirty?'有变动，请在关闭前导出新备份。':'仅保存在当前页面，工具不会自行写入硬盘。';
+ $('summary').replaceChildren();$('list').replaceChildren();
+ if(!rows.length)$('summary').append(el('p','加入第一条授权反馈后，这里会列出分类和复测建议。'));
+ for(const g of groups()){
+  const box=el('div','');
+  box.append(el('b',(g.priority?'优先核实 · ':'')+g.name+'　'+g.count+' 条'),el('p',g.action));
+  $('summary').append(box);
+ }
+ rows.forEach((row,i)=>{
+  const card=el('article',''),bar=el('div',''),tag=el('select',''),remove=el('button','移除本条');
+  tag.setAttribute('aria-label','调整第 '+(i+1)+' 条的分类');fill(tag,tags);tag.value=row.category;bar.className='tags';
+  tag.onchange=()=>{row.category=tag.value;dirty=true;render();};
+  remove.onclick=()=>{rows.splice(i,1);dirty=true;render();};
+  bar.append(tag,remove);
+  card.append(el('small',(i+1)+'　'+row.platform+'　·　'+row.mode),el('p',row.note),bar);
+  $('list').append(card);
+ });
+ for(const id of ['csv','report','save'])$(id).disabled=!rows.length&&!(dirty&&id==='save');
+ $('importYes').checked=false;$('importYes').disabled=!!rows.length;
+ $('file').disabled=true;$('importMsg').textContent='';
+}
+const schema='ExamPilot-feedback-v1.2';
+function download(ext,data){
+ const a=el('a',''),uri=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+ a.href=uri;a.download=schema+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),30000);
+}
+$('save').onclick=()=>{
+ download('json',JSON.stringify({schema,rows},null,2));
+ dirty=false;$('changed').textContent='已请求下载，请确认 JSON 已保存再关闭。';
+};
+function cell(s){
+ let v=s.replace(/[\r\n\t]+/g,' ').trim();
+ if(/^[=+\-@＝＋－＠]/.test(v))v="'"+v;
+ return '"'+v.replace(/"/g,'""')+'"';
+}
+$('csv').onclick=()=>download('csv','\ufeff'+[['平台','功能','分类','去标识意见','授权确认'],...rows.map(r=>[r.platform,r.mode,r.category,r.note,'是'])].map(r=>r.map(cell).join(',')).join('\r\n'));
+$('report').onclick=()=>{
+ const counts=(field,choices)=>choices.map(n=>[n,rows.filter(r=>r[field]===n).length]).filter(x=>x[1]).map(x=>'- '+x[0]+'　'+x[1]+' 条');
+ download('md',['# ExamPilot V1.2 反馈复查','',rows.length+' 条已确认授权的意见，按条统计，同一人可有多条。分类请人工核实。','',
+ '## 复测清单','',...groups().map(g=>'- [ ] '+(g.priority?'优先核实 · ':'')+g.name+'（'+g.count+' 条）　'+g.action),
+ '','## 平台','',...counts('platform',platforms),'','## 功能','',...counts('mode',modes),''].join('\n'));
+};
+$('importYes').onchange=()=>{$('file').disabled=rows.length>0||!$('importYes').checked;};
+$('file').onchange=async()=>{
+ const file=$('file').files[0];$('file').value='';
+ if(!file||rows.length||!$('importYes').checked)return;
+ $('file').disabled=true;
+ try{
+  if(file.size>10000000)throw Error();
+  const data=JSON.parse(await file.text());
+  if(data.schema!==schema||Object.keys(data).length!==2||!Array.isArray(data.rows)||data.rows.length>3000||
+    !data.rows.every(r=>r&&Object.keys(r).length===5&&r.consent===true&&platforms.includes(r.platform)&&modes.includes(r.mode)&&tags.includes(r.category)&&safe(r.note)))throw Error();
+  if(rows.length||!$('importYes').checked)throw Error();
+  rows=data.rows;dirty=false;render();$('importMsg').textContent='已恢复 '+rows.length+' 条记录。';
+ }catch{$('importMsg').textContent='未导入。请检查版本、授权、脱敏和文件格式，最多 3000 条、10 MB。';}
+ finally{$('importYes').checked=false;$('file').disabled=true;}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
+$('yes').checked=false;gate();render();
+</script></body></html>

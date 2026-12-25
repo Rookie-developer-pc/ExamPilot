@@ -1,10 +1,18 @@
-# 选择适合你的安装方式
+# 选择复习功能和 AI 平台
 
-[打开免注册体验页](https://rookie-developer-pc.github.io/ExamPilot/)，先做一道题，或直接选择自己的 AI。通用指令能复用教学流程，不会自动运行仓库里的 Python 脚本。
+[打开免注册体验页](https://rookie-developer-pc.github.io/ExamPilot/)，选择图解教学、复习计划、考前摸底、模拟考试、错题复测或考前速记，再选一个平台。可以输入自己的科目和要求，或选择「用例题试试」。点击「复制并打开」后，由你在目标平台的新对话里粘贴发送，课件也请在那里添加。网页不会代发。
+
+手机里已经装了 AI 应用时，点「只复制指令」，再切换应用。浏览器禁止自动复制时可手动全选。WorkBuddy 和 Codex 跳到网页入口，安装技能属于可选项。
+
+## 豆包
+
+选择豆包，复制后在新对话粘贴。浏览器若要求登录，可直接切换到已登录的 App。
+
+通用指令能复用教学流程，不会自动运行仓库里的 Python 脚本。
 
 ## WorkBuddy 桌面端
 
-1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.1.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
+1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.2.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
 2. 在左侧「专家·技能·连接器」进入「技能」，选择「添加技能 → 上传技能」，选中 ZIP。到「已安装」检查 ExamPilot 是否启用。[官方导入说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
 3. 在新对话里选择 ExamPilot，发送「老师只考毛利率。收入 80 万元，成本 60 万元，毛利率等于毛利除以收入。选 1，从头讲，再给我一道题。」
 4. 应看到收入拆分、25% 的计算和一道不附答案的新题。再说「我猜是三分之一」，看它会不会结合新题核对分母。别把猜中的结果算作掌握。
@@ -28,11 +36,11 @@
 
 新建项目，在右上角的「项目设置」里展开「说明」或「项目指令」。粘贴[教学指令](ChatGPT/项目指令.txt)，保存后在项目里新建聊天。若只能使用普通聊天，按 DeepSeek 的文字流程操作。项目对话不会自动读取本地程序。[ChatGPT 项目说明](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.1.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
+另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.2.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
 
 ## Claude 与 Kimi Work
 
-下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.1.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
+下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.2.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
 
 - **Claude**　若账号允许使用技能，在 Customize → Skills 中选择上传自定义技能，上传 ZIP 后启用。代码运行和文件工具受账号权限限制。[Claude 官方说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - **Kimi Work**　桌面端通过技能入口导入 ZIP 并启用。看不到技能上传入口时，先用通用对话方式。[Kimi 官方说明](https://www.kimi.com/features/skills)

@@ -1,3 +1,10 @@
+# ExamPilot V1.2
+
+- [在线试用](https://rookie-developer-pc.github.io/ExamPilot/)可选六个复习任务、八个 AI 入口。每个任务可用配套例题或自己的资料。复制成功再跳转，复制受限时可手动继续。
+- 新增豆包入口和[单文件离线版](docs/downloads/ExamPilot-Offline-v1.2.html)。保留毛利率两轮练习与分享二维码。
+- 学生页移除反馈表单。邀请人私下征得同意后，在[本地工具](evaluation/反馈整理.html)逐条录入去标识意见。支持分类、频次、复测建议、撤回、备份与恢复。不会读取第三方聊天或自动更新 Skill。
+- 更新独立 Skill、WorkBuddy 包与 ChatGPT 插件。网页自动化覆盖 96 条模拟跳转路径与四种屏宽，未代替真实平台账号实测。
+
 # ExamPilot V1.1
 
 - 增加 [WorkBuddy 专用包](dist/ExamPilot-WorkBuddy-v1.1.zip)，含中英文技能介绍、使用示例和参考文件。已解压测试三个脚本，尚未在 WorkBuddy 客户端验收。
