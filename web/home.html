@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamPilot · 今天想怎么复习？</title>
+<meta name="description" content="选一个考点，搭配你常用的 AI。图解、排计划、摸底、组卷、错题复测、考前速记。">
+<meta property="og:title" content="ExamPilot · 今天想怎么复习？">
+<meta property="og:description" content="选一个复习功能，复制指令，带着你的课件去常用 AI 里学习。">
+<meta property="og:image" content="@@URL@@preview-v1.3.png">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f9f8ef"><link rel="icon" href="plane.svg">
+<style>@@CSS@@</style></head>
+<body id="top">
+<header><div class="wrap nav"><a class="brand" href="#top"><img src="plane.svg" width="38" height="38" alt="">ExamPilot</a>
+<nav><a class="lite" href="lite.html">纯文字版</a><a href="#downloads">安装 Skill</a><button id="share" class="line">分享链接</button></nav></div></header>
+<main><section class="wrap hero" id="start">
+<div class="intro"><p class="eyebrow"><i></i> 期末复习助手　/　V1.3</p>
+<h1>今天想<span>怎么复习？<svg viewBox="0 0 430 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q183 -4 425 10Q235 4 49 17" fill="#f9c24c"/></svg></span></h1>
+<p class="lead">选任务，复制到常用 AI。手机豆包也能学，无需安装。</p>
+<div id="modes" role="group" aria-label="选择复习功能"></div>
+<a class="inline trial" href="#practice">先体验一道图解题 ↓</a></div>
+<div class="pad launch">
+<svg class="clip" viewBox="0 0 39 90" aria-hidden="true"><path d="M32 22v46a13 13 0 0 1-26 0V14a9 9 0 0 1 18 0v49a5 5 0 0 1-10 0V27" stroke="#26634e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<h2>把指令带到哪个 AI？</h2>
+<div id="platforms" role="group" aria-label="选择 AI 平台"></div>
+<div class="switch" role="group" aria-label="资料来源"><button id="demo" aria-pressed="true">用例题试试</button><button id="own" aria-pressed="false">用我的资料</button></div>
+<div id="custom" hidden>
+<label for="course">科目或考点 <small>选填</small></label>
+<input id="course" maxlength="60" placeholder="例如，财务管理 · 资金时间价值" autocomplete="off">
+<label for="context" id="contextLabel">补充要求（选填）</label>
+<textarea rows="2" maxlength="600" id="context" autocomplete="off"></textarea>
+</div>
+<div id="sample" class="sample" hidden></div>
+<p id="steps"></p>
+<button class="primary" id="go">复制并打开 DeepSeek ↗</button>
+<div class="tools"><button id="copy">只复制指令</button><button id="view">预览完整指令</button></div>
+<div role="status" id="ready"></div>
+<a href="#downloads" class="compare">粘贴指令和安装 Skill 有什么区别？ ↓</a>
+<noscript>请启用 JavaScript，或在下方下载通用教学指令。</noscript>
+</div></section>
+<div class="tint"><section class="wrap practice" id="practice">
+<div><p class="eyebrow"><i></i> 试一题　/　财务分析</p>
+<h2>看懂了，<br>真的会做了吗？</h2>
+<p>这家店每卖出 100 元的货，能留下多少毛利？看图选一个答案，再换组数字验证。</p>
+<a href="#start" class="inline">换成我的课程 ↑</a></div>
+<div class="pad" id="quiz">
+<svg class="clip" viewBox="0 0 39 90" aria-hidden="true"><path d="M32 22v46a13 13 0 0 1-26 0V14a9 9 0 0 1 18 0v49a5 5 0 0 1-10 0V27" stroke="#26634e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div class="quizhead"><span id="round">课堂小测　01 / 02</span><span>财务分析</span></div>
+<h2 id="question">收入 80 万元，成本 60 万元。<br>毛利率是多少？</h2>
+<div id="graph"><div class="bar"><span id="cost">成本 60 万</span><span id="profit">毛利 20 万</span></div><div class="brace"></div><div class="caption" id="income">营业收入 80 万元</div></div>
+<div class="choices" id="answers" aria-label="选择你的答案"></div>
+<div id="explain" aria-live="polite">选一个答案，看看分母该用谁。</div>
+<button id="next" hidden>换一道题复测 →</button>
+<noscript>请启用 JavaScript 体验练习，或直接下载下方的教学指令。</noscript>
+</div></section></div>
+<section id="downloads" class="wrap section">
+<p class="eyebrow"><i></i> 可选安装　/　离线使用</p>
+<h2>复制和安装怎么选？</h2>
+<div class="explain">
+<article><h3>想在手机或电脑上马上学</h3><p>选上面的任务，复制整段指令到新对话。豆包、DeepSeek、Harness 等都能用这种方式。AI 根据文字讲题，不会因此装上 Skill。换新对话时重新粘贴。</p><a class="inline" href="#start">回到免安装学习 ↑</a></article>
+<article><h3>想在支持的平台反复调用</h3><p>WorkBuddy 的专用 ZIP 包含技能说明、参考资料和脚本，可在「技能 → 添加技能 → 上传技能」导入。平台能否运行脚本取决于权限。普通手机聊天不需要 ZIP。</p></article>
+</div>
+<p class="small">DeepSeek Harness 直接选上方同名按钮，复制后在桌面端粘贴。独立 Skill 包面向支持技能目录的平台，不能直接当作 Harness 插件导入。</p>
+<div class="downloads">
+<a href="downloads/ExamPilot-WorkBuddy-v1.3.zip" download>WorkBuddy 专用包 ↓</a>
+<a href="downloads/university-exam-tutor-v1.3.zip" download>独立 Skill 包 ↓</a>
+<a href="downloads/ExamPilot-ChatGPT-v1.3.zip" download>ChatGPT 插件包 ↓</a>
+<a href="downloads/ExamPilot.txt" download>通用教学指令 TXT ↓</a>
+<a href="downloads/ExamPilot-Offline-v1.3.html" download>单文件离线版 ↓</a>
+</div>
+<p class="small">选项和输入仅用于在本页拼出指令。网页不读取 AI 对话，也不会替你发送内容。请在目标平台自行附上已脱敏的课件。本页无需注册、付费或输入账号密码。若看到风险提示，请停止访问并向邀请人反馈。</p>
+</section></main>
+<footer class="wrap"><span>ExamPilot　/　V1.3</span><button id="showQR">分享二维码</button><a href="https://github.com/Rookie-developer-pc/ExamPilot">GitHub ↗</a><a href="https://github.com/Rookie-developer-pc/ExamPilot/blob/main/platforms/README.md">使用指南 ↗</a></footer>
+<div id="note" role="status" hidden></div>
+<dialog id="fallback"><h3 id="dialogTitle">预览完整指令</h3><p id="help"></p><textarea id="manual" aria-label="待复制文字" rows="9" readonly></textarea><div class="tools"><button class="primary" id="close">返回</button><a class="inline" id="open" rel="noreferrer">打开平台 ↗</a></div></dialog>
+<dialog id="codeBox"><h3>扫码打开 ExamPilot</h3><img id="codeImg" alt="试用页二维码" width="230" height="230"><p id="urlLabel"></p><div class="tools"><button class="primary" id="closeQR">返回</button><a class="inline" id="saveQR" href="ExamPilot-QR.png" download>保存二维码 ↓</a></div></dialog>
+<script>@@JS@@</script></body></html>

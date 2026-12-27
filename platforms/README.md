@@ -2,7 +2,17 @@
 
 [打开免注册体验页](https://rookie-developer-pc.github.io/ExamPilot/)，选择图解教学、复习计划、考前摸底、模拟考试、错题复测或考前速记，再选一个平台。可以输入自己的科目和要求，或选择「用例题试试」。点击「复制并打开」后，由你在目标平台的新对话里粘贴发送，课件也请在那里添加。网页不会代发。
 
-手机里已经装了 AI 应用时，点「只复制指令」，再切换应用。浏览器禁止自动复制时可手动全选。WorkBuddy 和 Codex 跳到网页入口，安装技能属于可选项。
+手机里已经装了 AI 应用时，点「只复制指令」，再切换应用。浏览器禁止自动复制时可手动全选。Harness、WorkBuddy 和 Codex 使用复制模式，请自己切换客户端。安装技能属于可选项。
+
+## 复制指令与安装 Skill
+
+粘贴是本次对话的教学约定，不会注册插件。手机聊天也可粘贴。安装包包含说明、参考材料与可选脚本，需要平台有对应的加载能力。能否运行脚本取决于客户端与授权。不能把一个平台的 ZIP 默认当成另一平台的插件。
+
+## DeepSeek Harness 桌面版
+
+- **无需安装**　[选 Harness](https://rookie-developer-pc.github.io/ExamPilot/#harness)，点「用例题试试」和「复制 DeepSeek Harness 指令」，在新会话粘贴发送。指令会要求只用本轮消息、不搜工作区、不调用插件。文字要求不等同于系统级权限隔离。若提示安装或扫描，请停止并检查是否复制了整段。
+- **检查教学效果**　模拟的前趋图要能看出 B、C 都等 A，D 等 B 和 C。助手应讲清允许并行，再出一道不附答案的新题。未给课件时应等待相关材料。
+- **可选的目录安装**　若确实需要本地技能，按[官方文件系统说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md)检查客户端启用的技能目录。可将独立 Skill 解压到项目的 `.agents/skills/`，检查 `.agents/skills/university-exam-tutor/SKILL.md`，保留 references 与 scripts。请在技能列表里核实加载，不覆盖已有文件。这是目录式技能，不是 DSH 原生插件包。未进行各版本安装验收。
 
 ## 豆包
 
@@ -12,7 +22,7 @@
 
 ## WorkBuddy 桌面端
 
-1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.2.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
+1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.3.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
 2. 在左侧「专家·技能·连接器」进入「技能」，选择「添加技能 → 上传技能」，选中 ZIP。到「已安装」检查 ExamPilot 是否启用。[官方导入说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
 3. 在新对话里选择 ExamPilot，发送「老师只考毛利率。收入 80 万元，成本 60 万元，毛利率等于毛利除以收入。选 1，从头讲，再给我一道题。」
 4. 应看到收入拆分、25% 的计算和一道不附答案的新题。再说「我猜是三分之一」，看它会不会结合新题核对分母。别把猜中的结果算作掌握。
@@ -36,11 +46,11 @@
 
 新建项目，在右上角的「项目设置」里展开「说明」或「项目指令」。粘贴[教学指令](ChatGPT/项目指令.txt)，保存后在项目里新建聊天。若只能使用普通聊天，按 DeepSeek 的文字流程操作。项目对话不会自动读取本地程序。[ChatGPT 项目说明](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.2.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
+另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.3.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
 
 ## Claude 与 Kimi Work
 
-下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.2.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
+下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.3.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
 
 - **Claude**　若账号允许使用技能，在 Customize → Skills 中选择上传自定义技能，上传 ZIP 后启用。代码运行和文件工具受账号权限限制。[Claude 官方说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - **Kimi Work**　桌面端通过技能入口导入 ZIP 并启用。看不到技能上传入口时，先用通用对话方式。[Kimi 官方说明](https://www.kimi.com/features/skills)

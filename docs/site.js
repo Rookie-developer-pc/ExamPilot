@@ -35,37 +35,18 @@ $('next').onclick = ()=>{round=1-round;exercise();$('answers').firstChild.focus(
 exercise();
 
 // Settings stay in this page. Only the clipboard receives the composed request.
-const modes = [
- ['图解教学','看懂一个考点','讲解偏好','例如，基础薄弱，请用生活例子讲。',
-  '选 1，从头讲。用一幅可见的例题图带我读懂一个考点，给出考场写法。再出一道新题，等我答，不给答案。',
-  '操作系统笔记：A 读账单，B 核收入、C 核成本都要等 A，D 汇总要等 B 和 C。请讲前趋图。'],
- ['复习计划','把时间分给重点','时间与目标','例如，3 天后考试，每天 60 分钟，目标 80 分。',
-  '选 2，先排可修改的复习计划。按已给材料和可用时间分配，标出依据、验收方式和订正时间，核对总时长。没有时间信息时先询问。',
-  '财务分析只考毛利率和反推成本。我会背定义，计算较弱。今天总共 35 分钟，请跳过定义。'],
- ['考前摸底','逐题定位薄弱点','想检查的范围','例如，重点考我怎样选择公式。',
-  '选 3，先摸底。按概念、方法和迁移设计三道短题，每轮只出一道，不提前提供答案。做完总结薄弱步骤。',
-  '笔记：净资产收益率等于净利润除以平均净资产，平均净资产取期初与期末平均值。'],
- ['模拟考试','按老师分值组卷','考试范围与分值','例如，单选 3 道各 2 分，计算 2 道各 7 分，总分 20。',
-  '按本次考试要求组卷。先复核题型、分值、选做和合计，冲突先问，缺失部分先提出建议供确认。只发学生卷，分批交卷期间仅记录最新原答，最终交卷才批改。',
-  '老师只考毛利与毛利率。毛利＝收入－成本，毛利率＝毛利÷收入。单选 3 题每题 2 分，计算 2 题每题 7 分，满分 20 分。'],
- ['错题复测','找错因，换题练','原题、原答和思路','例如，给出题干和我的解题步骤，或稍后附截图。',
-  '请独立复算，指出我答对的部分和最先偏离题意的步骤，不凭结果推断思路。缺原题或原答先索取。纠错后只改一个关键条件复测，不给新题答案。',
-  '课堂要求用净利润除以平均净资产算 ROE。净利润 15 万元，年初和年末净资产各为 80、120 万元。我用 15÷120 得出 12.5%。'],
- ['考前速记','压缩成一页要点','考试形式与剩余时间','例如，还有 10 分钟，闭卷，重点看易混公式。',
-  '只按已提供的材料做一页考前速记，列出触发条件、核心概念或公式、易错点和自检方法，标明依据。不要额外出卷。',
-  '计网闭卷，剩 10 分钟。笔记：发送时延＝数据量（bit）÷速率（bit/s），传播时延＝距离÷传播速度，1 B＝8 bit。']
-];
 const clients = [
  ['DeepSeek','https://chat.deepseek.com/'],
+ ['DeepSeek Harness',null,'复制后打开桌面端，在新会话粘贴发送。无需预装，也不用输入“调用插件”。'],
  ['豆包','https://www.doubao.com/chat/'],
  ['Kimi','https://www.kimi.com/'],
  ['ChatGPT','https://chatgpt.com/'],
  ['Gemini','https://gemini.google.com/'],
  ['Claude','https://claude.ai/'],
- ['WorkBuddy','https://www.workbuddy.cn/','将打开 WorkBuddy 官网。已安装用户可只复制，在桌面客户端粘贴。'],
- ['Codex','https://chatgpt.com/codex','将打开 Codex 网页入口。桌面端可只复制，粘贴到新对话。']
+ ['WorkBuddy',null,'直接粘贴到 WorkBuddy 新对话。长期使用可在下方安装专用包。'],
+ ['Codex',null,'打开 Codex，在新会话粘贴发送。无需安装 Skill。']
 ];
-let mode=0, platform=0, demo=false;
+let mode=0, platform=location.hash==='#harness'?1:0, demo=true;
 const drafts=modes.map(()=>'');
 function selectGroup(id,items,choose){
   items.forEach(([title,desc],i)=>{
@@ -81,12 +62,16 @@ function selectGroup(id,items,choose){
   });
 }
 selectGroup('platforms',clients,i=>platform=i);
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#harness'){platform=1;refresh();$('platforms').scrollIntoView({block:'center'});}
+});
 selectGroup('modes',modes,i=>{
   drafts[mode]=$('context').value;
   mode=i;
   $('context').value=drafts[mode];
 });
 function refresh(){
+  $('note').hidden=true;
   const [name,url,tip]=clients[platform];
   const [, ,label,hint,,sample]=modes[mode];
   for(const [id,selected] of [['platforms',platform],['modes',mode]]){
@@ -99,9 +84,10 @@ function refresh(){
   $('context').placeholder=hint;
   $('sample').hidden=!demo;
   $('sample').textContent=sample;
-  $('steps').textContent=(tip||'打开后，在新对话中粘贴并发送。')+(demo?'已带模拟材料。':'课件请在目标平台添加。');
-  $('go').textContent='复制并打开 '+name+' ↗';
-  $('open').href=url;
+  $('copy').hidden=!url;
+  $('steps').textContent=(tip||'网页版打开后粘贴发送。手机 App 可选「只复制指令」。')+(demo?'':'请另附材料。');
+  $('go').textContent=url?'复制并打开 '+name+' ↗':'复制 '+name+' 指令';
+  if(url)$('open').href=url;else $('open').removeAttribute('href');
   $('open').textContent='打开 '+name+' ↗';
   $('ready').textContent='';
 }
@@ -109,12 +95,7 @@ $('own').onclick=()=>{demo=false;refresh();};
 $('demo').onclick=()=>{demo=true;refresh();};
 refresh();
 function compose(){
-  const [title,,label,,task,sample]=modes[mode];
-  const course=$('course').value.trim(),extra=$('context').value.trim();
-  const personal=[course?'科目或考点：'+course:'',extra?label+'：'+extra:''].filter(Boolean);
-  return [window.examPilotPrompt,'本次复习任务 · '+title,task,
-    demo?sample:personal.join('\n'),demo?'':'如果当前资料不足，先请我补充必要的笔记、题目或课件。记住已选任务，不重复询问学习方式。'
-  ].filter(Boolean).join('\n\n');
+  return composeTask(mode,demo,$('course').value,$('context').value,clients[platform][0]==='DeepSeek Harness');
 }
 let timer;
 function notice(msg){
@@ -124,7 +105,7 @@ function notice(msg){
 function preview(text,success,link){
   $('manual').value=text;
   $('dialogTitle').textContent=success?'预览完整指令':'请手动复制';
-  $('help').textContent=success?'确认后返回，点击「复制并打开」。':'浏览器未允许自动复制，请长按或全选复制。';
+  $('help').textContent=success?'长按或全选下方文字即可复制。也可返回后点绿色按钮。':'浏览器未允许自动复制，请长按或全选复制。';
   $('open').hidden=!link;
   $('fallback').showModal();
   if(!success){$('manual').focus();$('manual').select();$('manual').setSelectionRange(0,text.length);}
@@ -137,15 +118,16 @@ async function copy(start){
   try{
     await navigator.clipboard.writeText(text);
   }catch{
-    preview(text,false,true);
-    $('open').href=url;
+    preview(text,false,!!url);
+    if(url)$('open').href=url;
     $('open').textContent='打开 '+name+' ↗';
     return;
   }finally{
     $('go').disabled=$('copy').disabled=false;
   }
   notice('已复制，在 '+name+' 粘贴发送');
-  if(start){
+  if(!url) $('ready').textContent='已复制。请切换到 '+name+' → 新会话 → 粘贴并发送。';
+  if(start&&url){
     const retry=document.createElement('a');
     retry.href=url;retry.textContent='没有跳转？手动打开 '+name+' ↗';
     retry.className='inline';$('ready').replaceChildren(retry);
@@ -156,7 +138,14 @@ async function copy(start){
 $('go').onclick=()=>copy(true);
 $('copy').onclick=()=>copy(false);
 $('share').onclick=async()=>{
-  const msg='来试试 ExamPilot，选一个功能，复制到你常用的 AI 就能学。\nhttps://rookie-developer-pc.github.io/ExamPilot/';
+  const msg='来试试 ExamPilot，选一个功能，复制到你常用的 AI 就能学。\n'+publicUrl;
   try{await navigator.clipboard.writeText(msg);notice('已复制分享链接');}
   catch{preview(msg,false,false);}
 };
+
+$('showQR').onclick=()=>{
+  $('codeImg').src=$('saveQR').href;
+  $('urlLabel').textContent=publicUrl;
+  $('codeBox').showModal();
+};
+$('closeQR').onclick=()=>$('codeBox').close();

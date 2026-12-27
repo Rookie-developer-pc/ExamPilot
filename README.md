@@ -4,17 +4,19 @@
 
 <p align="center"><strong>把一页课件变成一节能听懂、能动手、能查出错因的复习课。</strong></p>
 
-<p align="center"><a href="https://rookie-developer-pc.github.io/ExamPilot/"><strong>打开 ExamPilot ↗</strong></a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#practice">先练一道题</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.2.zip">下载 WorkBuddy 版</a>　·　<a href="platforms/README.md">安装指南</a></p>
+<p align="center"><a href="https://rookie-developer-pc.github.io/ExamPilot/"><strong>打开 ExamPilot ↗</strong></a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#practice">先练一道题</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.3.zip">下载 WorkBuddy 版</a>　·　<a href="platforms/README.md">安装指南</a></p>
 
-[![六个复习任务，八个 AI 入口。点图开始。](docs/preview-v1.2.png)](https://rookie-developer-pc.github.io/ExamPilot/)
+[![六个复习任务，九个 AI 入口。点图开始。](docs/preview-v1.3.png)](https://rookie-developer-pc.github.io/ExamPilot/)
+
+[纯文字版](https://rookie-developer-pc.github.io/ExamPilot/lite.html)　·　[直接选 DeepSeek Harness](https://rookie-developer-pc.github.io/ExamPilot/#harness)　·　[可复制的教学文字](docs/downloads/ExamPilot-Chat-v1.3.txt)
 
 ## 三步开始，不用安装
 
 1. 选一个任务和常用 AI。没有材料就点「用例题试试」，每个任务都有一份配套示例。
-2. 点「复制并打开」，在目标平台的新对话里粘贴发送。用自己的资料时，在目标平台附上课件或题目。
-3. 先做一道题，再看反馈。手机已装 AI 应用时也可以「只复制指令」，切换到应用再粘贴。
+2. 手机可选「只复制指令」，桌面版 Harness 点「复制 DeepSeek Harness 指令」。网页版也能复制并打开对应网站。到自己的 AI 新对话粘贴、发送。用自己的资料时，在目标平台附上课件或题目。
+3. 先做一道题，再看反馈。只贴指令就能试，换对话时再复制一次。
 
-网页免费，无需 API 密钥，不把输入放进跳转网址。第三方平台可能需要登录或有额度限制。浏览器不允许复制时可手动全选。微信打不开时可换系统浏览器，或请邀请人转发[单文件离线版](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-Offline-v1.2.html)。离线可组装指令、练样题，在线 AI 对话仍需联网。
+网页免费，无需 API 密钥，不把输入放进跳转网址。第三方平台可能需要登录或有额度限制。浏览器不允许复制时可手动全选。若看到安全拦截，请停止访问，向邀请人反馈。网络不稳定时有[单文件离线版](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-Offline-v1.3.html)。离线可组装指令、练样题，在线 AI 对话仍需联网。
 
 ## 明天考试，今晚只剩 35 分钟
 
@@ -60,18 +62,19 @@
 
 ## 选一个平台
 
-八个入口均可复制文字指令。WorkBuddy 打开官网，Codex 打开网页入口，使用桌面客户端时请手动切换。下表还列出可选的长期安装方式。
+**复制的是当前对话的教学规则。** 在手机豆包、网页版 DeepSeek、桌面 DeepSeek Harness 都可尝试。复制不会安装 Skill，不附带代码执行或进度文件。支持技能的平台可另外安装对应包，是否调用与能够使用的工具取决于平台和权限。九个入口中 Harness、WorkBuddy 与 Codex 直接复制，不自动启动桌面应用。
 
 | 平台 | 推荐用法 | 本次验证范围 |
 | --- | --- | --- |
-| WorkBuddy | [专用 ZIP](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.2.zip) → 技能 → 添加技能 → 上传技能 | 包结构、绘图、核分与进度脚本已验，客户端导入待验证 |
+| DeepSeek Harness | 选择专用入口，在新对话里粘贴整段。不要只发「调用 ExamPilot」 | 免安装指令已测，真实模型表现待测 |
+| WorkBuddy | [专用 ZIP](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.3.zip) → 技能 → 添加技能 → 上传技能 | 包结构、绘图、核分与进度脚本已验，客户端导入待验证 |
 | ChatGPT | 在项目「说明」粘贴[教学指令](platforms/ChatGPT/项目指令.txt) | 教学指令已试用，另附插件包 |
 | DeepSeek、豆包、Kimi | 新对话先发通用指令和课堂笔记 | 网页复制已验，模型表现待实测 |
 | Gemini | 保存为 Gem，或在新对话粘贴通用指令 | 网页复制已验，模型表现待实测 |
-| Claude、Kimi Work | 从技能入口导入[独立 Skill 包](https://rookie-developer-pc.github.io/ExamPilot/downloads/university-exam-tutor-v1.2.zip) | 包结构已验，客户端导入待验证 |
+| Claude、Kimi Work | 从技能入口导入[独立 Skill 包](https://rookie-developer-pc.github.io/ExamPilot/downloads/university-exam-tutor-v1.3.zip) | 包结构已验，客户端导入待验证 |
 | Codex | 安装 [university-exam-tutor](skills/university-exam-tutor)，用 `$university-exam-tutor` 调用 | 已试用，脚本通过本地测试 |
 
-[按平台查看完整步骤](platforms/README.md) · [下载通用教学指令](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot.txt) · [V1.2 发布说明](CHANGELOG.md)
+[按平台查看完整步骤](platforms/README.md) · [下载通用教学指令](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot.txt) · [V1.3 发布说明](CHANGELOG.md)
 
 ## 想找朋友试用？
 
@@ -91,10 +94,10 @@
 - [25 个测试场景](evaluation/25-cases.md) 可检查模型是否遵循教学流程。下列程序测试覆盖本地功能，不能替代不同平台的实际对话测试。
 - 在有 Playwright 和 Chromium 的 Node.js 环境运行 `node tests/site.cjs`，也可追加本机浏览器可执行文件路径。发布包使用 `python tests/check_release.py --build` 生成，已有包只校验，不覆盖。
 
-在仓库根目录运行，推荐 Python 3.11 或更新版本。
+使用 Python 3.11 或更新版本在仓库根目录运行。网页维护与打包详见 [发布说明](web/README.md)。
 
 ```sh
-python -m pip install -r app/requirements.txt PyYAML
+python -m pip install -r app/requirements.txt PyYAML reportlab Pillow
 python tests/test_skill.py
 python tests/test_app.py
 python tests/check_release.py

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamPilot · 纯文字复习</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{max-width:630px;margin:auto;padding:18px;color:#143d34;background:#f9f8ef;font:16px/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center}a{color:#175443}h1{font-size:26px;margin:28px 0 8px}
+p{margin:10px 0 18px;color:#425b52}textarea,select,button{width:100%;padding:11px;border:1px solid #899f96;border-radius:9px;font:inherit;background:white;color:inherit}
+select{margin:6px 0 12px}button{color:white;background:#16583f;font-weight:bold;cursor:pointer}textarea{resize:vertical;margin:6px 0;font-size:15px}label{font-weight:600}
+#msg{font-size:14px;margin:10px 0}summary{cursor:pointer;padding:8px 0}
+</style></head>
+<body><header><b>ExamPilot　/　V1.3</b><a href="./">完整首页</a></header>
+<h1>选一项，复制到 AI</h1>
+<p>手机豆包、DeepSeek、桌面 Harness 都可以。新建对话粘贴发送，不用安装 Skill。</p>
+<label for="task">复习任务</label><select id="task"></select>
+<label for="source">学习材料</label><select id="source"><option>用例题试试</option><option>稍后在对话中发资料</option></select>
+<button id="quick">复制完整指令</button>
+<div role="status" id="msg"></div>
+<label for="text">准备发送的文字</label><textarea id="text" readonly rows="10"></textarea>
+<noscript>请启用 JavaScript，或打开<a href="downloads/ExamPilot-Chat-v1.3.txt">纯文本教学指令</a>。</noscript>
+<details><summary>为什么不需要安装？</summary>指令包含本次教学规则。粘贴不会安装插件、运行脚本或自动读取本机课件。换对话时请重新粘贴。</details>
+<script>
+@@JS@@
+const get=id=>document.getElementById(id);
+modes.forEach(([title])=>get('task').add(new Option(title)));
+function update(){
+ get('text').value=composeTask(get('task').selectedIndex,get('source').selectedIndex===0);
+ get('msg').textContent='可预览后再粘贴，网页不会代发。';
+}
+get('task').onchange=get('source').onchange=update;
+update();
+get('quick').onclick=async()=>{
+ try{await navigator.clipboard.writeText(get('text').value);get('msg').textContent='已复制，请在 AI 的新对话中粘贴并发送。';}
+ catch{get('text').focus();get('text').select();get('text').setSelectionRange(0,get('text').value.length);get('msg').textContent='自动复制受限，请长按或全选文字后复制。';}
+};
+</script></body></html>
