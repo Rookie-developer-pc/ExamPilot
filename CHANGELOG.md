@@ -1,3 +1,10 @@
+# ExamPilot V1.4
+
+- [打开网站](https://exampilot.bot.cd/)或[看 34 秒演示](https://rookie-developer-pc.github.io/ExamPilot/#guide)。视频按需加载，附文字步骤。复制后可以从第 11 秒回看粘贴操作。
+- 首页用常见复习困惑介绍六个任务。先展示四个常用 AI，另五个平台在「更多 AI 和桌面工具」中。
+- 复制后提示新建对话、粘贴、附资料和发送。保留「只复制」和网页平台的「复制并打开」。[离线版](docs/downloads/ExamPilot-Offline-v1.4.html)内嵌教程。
+- 本次更新针对网页，教学规则和 Skill 安装包沿用 V1.3。没有新增跟踪或聊天收集。[构建与验证](web/v14/README.md)。
+
 # ExamPilot V1.3
 
 - 首页内联界面与核心教学指令，二维码按需加载，增加纯文字版。默认先用一份模拟例题，也可换自己的资料。

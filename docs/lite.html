@@ -8,7 +8,7 @@ p{margin:10px 0 18px;color:#425b52}textarea,select,button{width:100%;padding:11p
 select{margin:6px 0 12px}button{color:white;background:#16583f;font-weight:bold;cursor:pointer}textarea{resize:vertical;margin:6px 0;font-size:15px}label{font-weight:600}
 #msg{font-size:14px;margin:10px 0}summary{cursor:pointer;padding:8px 0}
 </style></head>
-<body><header><b>ExamPilot　/　V1.3</b><a href="./">完整首页</a></header>
+<body><header><b>ExamPilot　/　V1.4</b><a href="index.html">完整首页</a></header>
 <h1>选一项，复制到 AI</h1>
 <p>手机豆包、DeepSeek、桌面 Harness 都可以。新建对话粘贴发送，不用安装 Skill。</p>
 <label for="task">复习任务</label><select id="task"></select>
@@ -64,7 +64,7 @@ function update(){
 get('task').onchange=get('source').onchange=update;
 update();
 get('quick').onclick=async()=>{
- try{await navigator.clipboard.writeText(get('text').value);get('msg').textContent='已复制，请在 AI 的新对话中粘贴并发送。';}
+ try{await navigator.clipboard.writeText(get('text').value);get('msg').textContent='已复制，不用重新打字。到 AI 新对话长按输入框选「粘贴」，电脑按 Ctrl + V。用自己的资料时再附上课件，最后点发送。';}
  catch{get('text').focus();get('text').select();get('text').setSelectionRange(0,get('text').value.length);get('msg').textContent='自动复制受限，请长按或全选文字后复制。';}
 };
 </script></body></html>

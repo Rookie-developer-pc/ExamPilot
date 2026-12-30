@@ -1,0 +1,37 @@
+/* V1.4 | match the paper, pine and sunflower colors of the supplied film */
+.hero{padding:42px 0 64px;align-items:center}
+.lead{max-width:460px}.watch,.topbar,.still,.pasteDemo{display:flex;align-items:center}
+.watch{gap:14px;text-align:left;margin:20px 0 8px;border:1px solid #b4c6af;border-radius:14px;padding:6px 18px 6px 6px;width:100%;background:#fffef9;line-height:1.6}
+.still{border-radius:10px;width:100px;background:radial-gradient(#346851 1px,transparent 1px) 0 0/11px 11px,#103f31;padding:4px 8px}
+.still svg{width:100%}.watch:hover{border-color:#16583f;box-shadow:0 3px #16583f20}
+.watch small,.hints small{display:block;color:#4b675e;font-size:14px}.arrow{margin-left:auto;font-size:22px}
+#modes{margin-top:18px;gap:11px}#modes button{padding:14px 16px}
+#modes button:before{display:none}#modes [aria-pressed=true]:after{top:10px;right:10px;font-size:12px;width:19px;height:19px}
+.launch .eyebrow{letter-spacing:.5px;line-height:1.5;margin:0 0 10px;max-width:88%}
+#platforms,#extras{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#extras button,#platforms button{padding:10px 2px;border:1px solid #b6c7bb;border-radius:10px;background:white;font-weight:650;font-size:15px;line-height:1.35}
+#extras [aria-pressed=true],#platforms [aria-pressed=true]{background:#16583f;color:white;border-color:#16583f}
+#more{display:block;font-size:14px;margin:10px auto;color:#32604d;padding:2px 5px}
+#extras{margin:10px 0}#extras button{font-size:13px}
+#steps{min-height:0;font-size:14px}.tools{gap:12px 20px}
+#player,#after{background:#fffef9;max-height:94dvh;padding:20px}
+#player{width:min(92%,400px);padding:12px 16px 14px}
+.topbar{justify-content:space-between;gap:12px}
+.topbar button,summary{font-size:14px;cursor:pointer;padding:7px 0;font-weight:600}
+video{display:block;max-height:65vh;max-height:65dvh;width:100%;aspect-ratio:9/16;object-fit:contain;background:#0c3026;border-radius:10px;margin:6px auto}
+#resume,#launch{width:100%}#resume{padding:8px}
+#words ol{font-size:14px;margin:0 0 10px;padding-left:22px}
+#after{width:min(94%,440px)}#after h2{font-size:23px;margin-top:15px}
+.hints{list-style:none;padding:0;counter-reset:item}
+.hints li{position:relative;padding-left:34px;margin:12px 0}
+.hints li:before{counter-increment:item;content:counter(item);position:absolute;left:0;top:2px;background:#ffdf81;border-radius:50%;width:24px;height:24px;text-align:center;font:bold 14px/24px Arial}
+.pasteDemo{border:1px solid #8fac9c;background:white;padding:9px 11px;font-size:13px;margin:47px 0 19px;border-radius:12px;position:relative;color:#425b52}
+.pasteDemo span{position:absolute;top:-34px;left:16px;background:#152e27;color:white;padding:3px 13px;border-radius:7px}
+.pasteDemo span:after{content:'';position:absolute;bottom:-5px;left:22px;border:6px solid transparent;border-top-color:#152e27;border-bottom:0}
+.pasteDemo b{margin-left:auto;background:#16583f;color:white;line-height:26px;width:26px;flex-shrink:0;text-align:center;border-radius:50%}
+#ready{text-align:center;font-size:14px;margin-top:14px}#player::backdrop,#after::backdrop{background:#0b271ec7}
+@media(max-width:880px){.hero{padding:22px 0 38px}.watch{margin-top:12px}#modes button{padding:12px}.still{width:75px}.launch{scroll-margin-top:6px}}
+@media(max-width:580px){.watch{padding:5px 10px 5px 5px;gap:10px;font-size:15px}.watch small{font-size:12px}.still{width:68px;padding:4px}.launch .eyebrow{font-size:12px;margin-bottom:5px}
+#modes{gap:8px;margin-top:12px}#modes button{padding:9px 11px;font-size:16px}#modes small{font-size:12px}#modes [aria-pressed=true]:after{top:7px;right:6px}
+#platforms button{font-size:14px}#more{margin:6px auto}.tools{gap:10px 14px;font-size:13px}.hero{padding-top:15px}.switch button{font-size:14px}}
+@media(max-width:370px){.arrow{display:none}.watch{font-size:14px}.still{width:54px}#modes button{font-size:14px;padding:9px 7px}#modes small{font-size:11px}#modes [aria-pressed=true]:after{width:16px;height:16px}.tools{font-size:12px;gap:9px}}

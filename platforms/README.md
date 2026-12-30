@@ -1,8 +1,8 @@
 # 选择复习功能和 AI 平台
 
-[打开免注册体验页](https://rookie-developer-pc.github.io/ExamPilot/)，选择图解教学、复习计划、考前摸底、模拟考试、错题复测或考前速记，再选一个平台。可以输入自己的科目和要求，或选择「用例题试试」。点击「复制并打开」后，由你在目标平台的新对话里粘贴发送，课件也请在那里添加。网页不会代发。
+[打开免注册体验页](https://rookie-developer-pc.github.io/ExamPilot/)，选择图解教学、复习计划、考前摸底、模拟考试、错题复测或考前速记，再选一个平台。可以输入自己的科目和要求，或选择「用例题试试」。点击「复制提问，看下一步」后，由你在目标平台的新对话里粘贴发送，课件也请在那里添加。网页不会代发。
 
-手机里已经装了 AI 应用时，点「只复制指令」，再切换应用。浏览器禁止自动复制时可手动全选。Harness、WorkBuddy 和 Codex 使用复制模式，请自己切换客户端。安装技能属于可选项。
+手机里已经装了 AI 应用时，点「只复制」，再切换应用。浏览器禁止自动复制时可手动全选。Harness、WorkBuddy 和 Codex 使用复制模式，请自己切换客户端。安装技能属于可选项。
 
 ## 复制指令与安装 Skill
 
@@ -10,7 +10,7 @@
 
 ## DeepSeek Harness 桌面版
 
-- **无需安装**　[选 Harness](https://rookie-developer-pc.github.io/ExamPilot/#harness)，点「用例题试试」和「复制 DeepSeek Harness 指令」，在新会话粘贴发送。指令会要求只用本轮消息、不搜工作区、不调用插件。文字要求不等同于系统级权限隔离。若提示安装或扫描，请停止并检查是否复制了整段。
+- **无需安装**　[选 Harness](https://rookie-developer-pc.github.io/ExamPilot/#harness)，点「用例题试试」和「复制提问，看下一步」，在新会话粘贴发送。指令会要求只用本轮消息、不搜工作区、不调用插件。文字要求不等同于系统级权限隔离。若提示安装或扫描，请停止并检查是否复制了整段。
 - **检查教学效果**　模拟的前趋图要能看出 B、C 都等 A，D 等 B 和 C。助手应讲清允许并行，再出一道不附答案的新题。未给课件时应等待相关材料。
 - **可选的目录安装**　若确实需要本地技能，按[官方文件系统说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md)检查客户端启用的技能目录。可将独立 Skill 解压到项目的 `.agents/skills/`，检查 `.agents/skills/university-exam-tutor/SKILL.md`，保留 references 与 scripts。请在技能列表里核实加载，不覆盖已有文件。这是目录式技能，不是 DSH 原生插件包。未进行各版本安装验收。
 

@@ -5,23 +5,149 @@
 <meta name="description" content="选一个考点，搭配你常用的 AI。图解、排计划、摸底、组卷、错题复测、考前速记。">
 <meta property="og:title" content="ExamPilot · 今天想怎么复习？">
 <meta property="og:description" content="选一个复习功能，复制指令，带着你的课件去常用 AI 里学习。">
-<meta property="og:image" content="https://rookie-developer-pc.github.io/ExamPilot/preview-v1.3.png">
+<meta property="og:image" content="https://rookie-developer-pc.github.io/ExamPilot/preview-v1.4.png">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f9f8ef"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiMxNjU4M2YiLz48cGF0aCBmaWxsPSIjZmZkYzc0IiBkPSJtNyAyMiAzMy0xMy0xMSAzMS03LTEyIDExLTEyLTE0IDEweiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0xOCAyNyA1IDQtNSA1eiIvPjwvc3ZnPg==">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f9f8ef;color:#143d34;font:16px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0;padding:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.27}p{color:#47625b}.wrap{width:min(1110px,90%);margin:auto}header{border-bottom:1px solid #16382e29}.nav,nav,.brand,.actions,.quizhead,.options,footer,.downloads{display:flex;align-items:center}.nav,.quizhead{justify-content:space-between}.nav{min-height:78px}.brand{gap:10px;font:bold 25px Arial;letter-spacing:-1px}nav{gap:32px;font-size:15px;font-weight:bold}.line,.options button{padding:8px 18px;border:1px solid #224c40;border-radius:40px}.line:hover,.options button:hover{background:#fff}a:hover{text-decoration:underline;text-underline-offset:5px}.hero{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:5%;padding:88px 0 104px}h1{font-size:clamp(42px,5.1vw,66px);letter-spacing:-.045em;font-weight:900;line-height:1.26;margin:20px 0 32px}h1 span{position:relative;display:inline-block}h1 svg{position:absolute;bottom:-10px;height:17px;left:0;width:95%}.lead{font-size:19px;max-width:425px}.eyebrow{display:flex;align-items:center;gap:10px;color:#236950;letter-spacing:2px;font-size:13px;font-weight:bold}.eyebrow i{width:10px;height:10px;border-radius:50%;background:#21805c;box-shadow:0 0 0 4px #2381641d}.actions{gap:22px;flex-wrap:wrap;margin-top:26px}.primary,.choices button,#next{display:inline-flex;justify-content:center;align-items:center;gap:20px;padding:13px 22px;border-radius:12px;font-weight:700}.primary,#next{background:#16583f;color:white}.primary:hover,#next:hover{background:#0e412e;text-decoration:none}.inline,#next,.downloads{font-weight:bold;font-size:15px}.inline,.downloads a,.downloads button{text-decoration:underline;text-underline-offset:5px}.small{font-size:13px;margin-top:16px;color:#546e65}.pad{position:relative;isolation:isolate;padding:36px 36px 30px;border:1.5px solid #31564c;background:#fffef9;border-radius:18px;box-shadow:7px 8px 0 #ffda70,8px 9px 0 1px #31564c}.pad:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#2559470a 1px,transparent 1px),linear-gradient(90deg,#2559470a 1px,transparent 1px);background-size:20px 20px;z-index:-1;border-radius:inherit}.clip{position:absolute;width:30px;top:-22px;right:20%;transform:rotate(12deg)}.quizhead{font:bold 13px/1.5 monospace;letter-spacing:1px;color:#44665c;border-bottom:1px dashed #8da39e;padding-bottom:15px}.pad h2{font-size:clamp(21px,2vw,26px);margin:22px 0;line-height:1.52}.bar{display:flex;line-height:54px;text-align:center;font-weight:700;font-size:15px;border-radius:8px;overflow:hidden}.bar span:first-child{background:#b3e2c9;width:75%}.bar span+span{background:#ffda70;flex:1}.brace{height:7px;border:1.4px solid #547065;border-top:0;margin:5px 1px}.caption{font-size:13px;text-align:center}.choices{display:flex;gap:10px;margin:20px 0 14px}.choices button{flex:1;padding:11px 0;border:1.5px solid #849c93;background:#fff;font:700 17px/1.3 Arial}.choices button:hover{border-color:#16583f}.choices button.right{background:#15583f;color:white}.choices button.wrong{background:#ffe0d4;border-color:#ae4127;color:#9f361e}#explain{font-size:15px;line-height:1.65}#next{margin-top:12px;padding:8px 14px} [hidden]{display:none!important}.tint{background:#e6efe5;border-block:1px solid #456c5626}.section{padding:72px 0}.section h2{font-size:clamp(27px,3.1vw,40px);margin:12px 0 14px;letter-spacing:-1px}.options,.downloads{gap:10px;flex-wrap:wrap}.options{margin:28px 0 18px}.options button{font-weight:650;font-size:15px;border-color:#92ac9f}.options button[aria-pressed=true]{background:#173f35;color:#fff;border-color:#173f35}/* Revision chooser */.hero{grid-template-columns:46% 49%;padding:46px 0 68px;gap:5%}h1{font-size:clamp(39px,4.4vw,55px);margin:18px 0 25px;letter-spacing:-.065em}h1 svg{width:100%}.lead{font-size:17px}#modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 24px;counter-reset:topic}#modes button{counter-increment:topic;position:relative;border:1px solid #b6c7bb;border-radius:14px;background:#fffef9;text-align:left;padding:18px 18px 16px;font-weight:700;font-size:19px;line-height:1.5;transition:transform .15s}#modes button:before{content:'0' counter(topic);display:block;font:600 13px monospace;color:#547267;letter-spacing:1px;margin-bottom:8px}#modes small{font-size:14px;font-weight:400;color:#526c62;display:block}#modes button:hover{transform:translateY(-2px);border-color:#24614f}#modes [aria-pressed=true]{background:#ffdf81;border-color:#285143;box-shadow:2px 3px 0 #274b42}#modes [aria-pressed=true]:after{content:'✓';position:absolute;right:14px;top:13px;text-align:center;background:#143d34;border-radius:50%;color:white;font-size:15px;width:24px;height:24px}.launch h2{font-size:22px;margin:0 0 14px}.launch{padding:30px 32px 24px}#platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#platforms button{padding:8px 0;background:#fffef9;border:1px solid #b6c7bb;border-radius:8px;font-weight:600;font-size:14px}#platforms [aria-pressed=true]{color:white;background:#16583f;border-color:#16583f}#platforms button:hover{box-shadow:0 0 0 1px #16583f}.switch{display:flex;border-bottom:1px dashed #97ac9f;gap:24px;margin:20px 0 12px}.switch button{padding:3px 0 8px;font-size:15px;color:#526b63}.switch [aria-pressed=true]{font-weight:bold;color:#143d34;box-shadow:inset 0 -3px #267c59}label{display:block;font-size:14px;font-weight:bold;margin:10px 0 5px}label small{color:#60776a;font-weight:normal}textarea,input{border:1px solid #adbbb4;resize:vertical;width:100%;font:inherit;font-size:16px;color:inherit;background:white;border-radius:9px;display:block;padding:8px 12px}input::placeholder,textarea::placeholder{color:#657b72}.sample{padding:16px;margin:10px 0;background:#e6f2e7;border-radius:9px;min-height:82px}#steps,.launch #ready{font-size:13px;margin:15px 0 11px;color:#47625b}#ready:empty{display:none}#go{width:100%;font-size:17px}.tools{display:flex;justify-content:center;align-items:center;gap:24px;margin:13px 0 0;font-size:14px;font-weight:bold}.tools button:hover{text-decoration:underline}.practice{display:grid;grid-template-columns:42% 48%;gap:10%;padding:74px 0;align-items:center}.practice>div:first-child h2{margin:20px 0;font-size:clamp(32px,4vw,48px)}.practice p{margin-bottom:18px}.downloads{display:flex;gap:12px 24px;margin:20px 0;flex-wrap:wrap}footer{border-top:1px solid #a9bcb3;gap:18px;padding:24px 0;font-size:14px;flex-wrap:wrap}footer span{margin-right:auto;font-weight:bold}#note{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#103d31;color:white;padding:13px 20px;border-radius:10px;z-index:3}dialog{border:1px solid #16583f;border-radius:15px;width:min(560px,92%);color:inherit;padding:24px}dialog p{margin:10px 0;font-size:14px}dialog::backdrop{background:#15383075}:focus-visible{outline:3px solid #326df0;outline-offset:3px}@media(max-width:1020px){.launch{padding:26px 20px}.wrap{width:92%}#platforms button{font-size:13px}}@media(max-width:880px){.hero,.practice{grid-template-columns:minmax(0,1fr);gap:26px}.hero{padding:32px 0 55px}.wrap{width:min(90%,610px)}.nav{min-height:65px}nav{gap:16px}.lead{max-width:none}.section,.practice{padding:46px 0}.pad{margin-right:8px}.trial{display:none}#modes{margin:20px 0 0}#modes button{padding:12px 14px}#modes button:before{display:none}}@media(max-width:580px){nav>a:not(.lite){display:none}.brand{font-size:22px}.brand img{width:32px}.line{font-size:13px;padding:7px 12px}h1{font-size:clamp(30px,8.8vw,44px);margin:10px 0 18px}h1 svg{height:10px;bottom:-6px}.eyebrow{font-size:12px}.lead{font-size:14px}.hero{padding-top:24px}.pad{padding:20px 14px}.clip{width:23px;top:-15px}#modes{gap:9px;margin-top:14px}#modes button{font-size:16px;padding:10px 12px}#modes [aria-pressed=true]:after{right:8px;top:8px;font-size:12px;width:20px;height:20px}#modes small{font-size:12px}.launch h2{font-size:18px;margin:0 0 10px}#platforms{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}#platforms button{font-size:13px}.switch{margin-top:13px}.tools{gap:14px}.bar{font-size:12px;line-height:44px}.quizhead,.caption{font-size:12px}.choices{margin:15px 0 12px}.choices button{font-size:16px}#quiz h2{font-size:19px;margin:16px 0}footer{font-size:12px;gap:10px}.downloads{font-size:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#modes button{transition:none}}#codeBox{text-align:center}#codeImg{display:block;margin:15px auto 0;max-width:100%;height:auto}#steps{min-height:42px}.compare{display:block;text-align:center;margin-top:14px;font-size:13px;color:#456257}.explain{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}.explain article{border-top:2px solid #205e4a;padding-top:16px}.explain p{margin:10px 0}.sample{font-size:15px}#ready:not(:empty){padding:10px 12px;background:#e5f2df;border-radius:6px}.lite{white-space:nowrap}.tools{flex-wrap:wrap}@media(max-width:1020px){#platforms button{font-size:12px}.explain{gap:18px}}@media(max-width:760px){.explain{grid-template-columns:1fr}}@media(max-width:580px){.hero{padding-top:17px;gap:22px}.nav{min-height:55px}.brand{gap:6px;font-size:20px}nav{gap:12px;font-size:13px}#platforms button{line-height:1.18;min-height:39px;padding:4px 2px}#platforms button:nth-child(2){white-space:normal}#platforms button:nth-child(2){font-size:12px}.lead{line-height:1.5}.sample{min-height:0;font-size:14px;padding:10px;margin:6px 0}#steps{margin:8px 0;min-height:0;line-height:1.55}.switch{margin:9px 0}#go{padding:12px 6px;font-size:16px}#modes button{padding:8px 10px}.tools{margin-top:10px}.compare{margin-top:10px}.launch{padding:16px 12px}.wrap{width:91%}.line{padding:6px 10px}}@media(max-width:370px){.brand{font-size:17px}.brand img{width:25px}nav{gap:8px}.line{padding:5px 8px}#modes small{font-size:11px}#modes button{padding:7px}.inline{font-size:13px}}#note{pointer-events:none}@media(max-width:580px){#note{top:12px;bottom:auto}}</style></head>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f9f8ef;color:#143d34;font:16px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0;padding:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.27}p{color:#47625b}.wrap{width:min(1110px,90%);margin:auto}header{border-bottom:1px solid #16382e29}.nav,nav,.brand,.actions,.quizhead,.options,footer,.downloads{display:flex;align-items:center}.nav,.quizhead{justify-content:space-between}.nav{min-height:78px}.brand{gap:10px;font:bold 25px Arial;letter-spacing:-1px}nav{gap:32px;font-size:15px;font-weight:bold}.line,.options button{padding:8px 18px;border:1px solid #224c40;border-radius:40px}.line:hover,.options button:hover{background:#fff}a:hover{text-decoration:underline;text-underline-offset:5px}.hero{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:5%;padding:88px 0 104px}h1{font-size:clamp(42px,5.1vw,66px);letter-spacing:-.045em;font-weight:900;line-height:1.26;margin:20px 0 32px}h1 span{position:relative;display:inline-block}h1 svg{position:absolute;bottom:-10px;height:17px;left:0;width:95%}.lead{font-size:19px;max-width:425px}.eyebrow{display:flex;align-items:center;gap:10px;color:#236950;letter-spacing:2px;font-size:13px;font-weight:bold}.eyebrow i{width:10px;height:10px;border-radius:50%;background:#21805c;box-shadow:0 0 0 4px #2381641d}.actions{gap:22px;flex-wrap:wrap;margin-top:26px}.primary,.choices button,#next{display:inline-flex;justify-content:center;align-items:center;gap:20px;padding:13px 22px;border-radius:12px;font-weight:700}.primary,#next{background:#16583f;color:white}.primary:hover,#next:hover{background:#0e412e;text-decoration:none}.inline,#next,.downloads{font-weight:bold;font-size:15px}.inline,.downloads a,.downloads button{text-decoration:underline;text-underline-offset:5px}.small{font-size:13px;margin-top:16px;color:#546e65}.pad{position:relative;isolation:isolate;padding:36px 36px 30px;border:1.5px solid #31564c;background:#fffef9;border-radius:18px;box-shadow:7px 8px 0 #ffda70,8px 9px 0 1px #31564c}.pad:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#2559470a 1px,transparent 1px),linear-gradient(90deg,#2559470a 1px,transparent 1px);background-size:20px 20px;z-index:-1;border-radius:inherit}.clip{position:absolute;width:30px;top:-22px;right:20%;transform:rotate(12deg)}.quizhead{font:bold 13px/1.5 monospace;letter-spacing:1px;color:#44665c;border-bottom:1px dashed #8da39e;padding-bottom:15px}.pad h2{font-size:clamp(21px,2vw,26px);margin:22px 0;line-height:1.52}.bar{display:flex;line-height:54px;text-align:center;font-weight:700;font-size:15px;border-radius:8px;overflow:hidden}.bar span:first-child{background:#b3e2c9;width:75%}.bar span+span{background:#ffda70;flex:1}.brace{height:7px;border:1.4px solid #547065;border-top:0;margin:5px 1px}.caption{font-size:13px;text-align:center}.choices{display:flex;gap:10px;margin:20px 0 14px}.choices button{flex:1;padding:11px 0;border:1.5px solid #849c93;background:#fff;font:700 17px/1.3 Arial}.choices button:hover{border-color:#16583f}.choices button.right{background:#15583f;color:white}.choices button.wrong{background:#ffe0d4;border-color:#ae4127;color:#9f361e}#explain{font-size:15px;line-height:1.65}#next{margin-top:12px;padding:8px 14px} [hidden]{display:none!important}.tint{background:#e6efe5;border-block:1px solid #456c5626}.section{padding:72px 0}.section h2{font-size:clamp(27px,3.1vw,40px);margin:12px 0 14px;letter-spacing:-1px}.options,.downloads{gap:10px;flex-wrap:wrap}.options{margin:28px 0 18px}.options button{font-weight:650;font-size:15px;border-color:#92ac9f}.options button[aria-pressed=true]{background:#173f35;color:#fff;border-color:#173f35}
+/* Revision chooser */
+.hero{grid-template-columns:46% 49%;padding:46px 0 68px;gap:5%}
+h1{font-size:clamp(39px,4.4vw,55px);margin:18px 0 25px;letter-spacing:-.065em}
+h1 svg{width:100%}
+.lead{font-size:17px}
+#modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 24px;counter-reset:topic}
+#modes button{counter-increment:topic;position:relative;border:1px solid #b6c7bb;border-radius:14px;background:#fffef9;text-align:left;padding:18px 18px 16px;font-weight:700;font-size:19px;line-height:1.5;transition:transform .15s}
+#modes button:before{content:'0' counter(topic);display:block;font:600 13px monospace;color:#547267;letter-spacing:1px;margin-bottom:8px}
+#modes small{font-size:14px;font-weight:400;color:#526c62;display:block}
+#modes button:hover{transform:translateY(-2px);border-color:#24614f}
+#modes [aria-pressed=true]{background:#ffdf81;border-color:#285143;box-shadow:2px 3px 0 #274b42}
+#modes [aria-pressed=true]:after{content:'✓';position:absolute;right:14px;top:13px;text-align:center;background:#143d34;border-radius:50%;color:white;font-size:15px;width:24px;height:24px}
+.launch h2{font-size:22px;margin:0 0 14px}
+.launch{padding:30px 32px 24px}
+#platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#platforms button{padding:8px 0;background:#fffef9;border:1px solid #b6c7bb;border-radius:8px;font-weight:600;font-size:14px}
+#platforms [aria-pressed=true]{color:white;background:#16583f;border-color:#16583f}
+#platforms button:hover{box-shadow:0 0 0 1px #16583f}
+.switch{display:flex;border-bottom:1px dashed #97ac9f;gap:24px;margin:20px 0 12px}
+.switch button{padding:3px 0 8px;font-size:15px;color:#526b63}
+.switch [aria-pressed=true]{font-weight:bold;color:#143d34;box-shadow:inset 0 -3px #267c59}
+label{display:block;font-size:14px;font-weight:bold;margin:10px 0 5px}
+label small{color:#60776a;font-weight:normal}
+textarea,input{border:1px solid #adbbb4;resize:vertical;width:100%;font:inherit;font-size:16px;color:inherit;background:white;border-radius:9px;display:block;padding:8px 12px}
+input::placeholder,textarea::placeholder{color:#657b72}
+.sample{padding:16px;margin:10px 0;background:#e6f2e7;border-radius:9px;min-height:82px}
+#steps,.launch #ready{font-size:13px;margin:15px 0 11px;color:#47625b}
+#ready:empty{display:none}
+#go{width:100%;font-size:17px}
+.tools{display:flex;justify-content:center;align-items:center;gap:24px;margin:13px 0 0;font-size:14px;font-weight:bold}
+.tools button:hover{text-decoration:underline}
+.practice{display:grid;grid-template-columns:42% 48%;gap:10%;padding:74px 0;align-items:center}
+.practice>div:first-child h2{margin:20px 0;font-size:clamp(32px,4vw,48px)}
+.practice p{margin-bottom:18px}
+.downloads{display:flex;gap:12px 24px;margin:20px 0;flex-wrap:wrap}
+footer{border-top:1px solid #a9bcb3;gap:18px;padding:24px 0;font-size:14px;flex-wrap:wrap}
+footer span{margin-right:auto;font-weight:bold}
+#note{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#103d31;color:white;padding:13px 20px;border-radius:10px;z-index:3}
+dialog{border:1px solid #16583f;border-radius:15px;width:min(560px,92%);color:inherit;padding:24px}
+dialog p{margin:10px 0;font-size:14px}dialog::backdrop{background:#15383075}
+:focus-visible{outline:3px solid #326df0;outline-offset:3px}
+@media(max-width:1020px){
+.launch{padding:26px 20px}.wrap{width:92%}#platforms button{font-size:13px}
+}
+@media(max-width:880px){
+.hero,.practice{grid-template-columns:minmax(0,1fr);gap:26px}.hero{padding:32px 0 55px}.wrap{width:min(90%,610px)}
+.nav{min-height:65px}nav{gap:16px}.lead{max-width:none}.section,.practice{padding:46px 0}
+.pad{margin-right:8px}.trial{display:none}#modes{margin:20px 0 0}
+#modes button{padding:12px 14px}#modes button:before{display:none}
+}
+@media(max-width:580px){
+nav>a:not(.lite){display:none}.brand{font-size:22px}.brand img{width:32px}
+.line{font-size:13px;padding:7px 12px}h1{font-size:clamp(30px,8.8vw,44px);margin:10px 0 18px}
+h1 svg{height:10px;bottom:-6px}.eyebrow{font-size:12px}.lead{font-size:14px}
+.hero{padding-top:24px}.pad{padding:20px 14px}.clip{width:23px;top:-15px}
+#modes{gap:9px;margin-top:14px}#modes button{font-size:16px;padding:10px 12px}
+#modes [aria-pressed=true]:after{right:8px;top:8px;font-size:12px;width:20px;height:20px}
+#modes small{font-size:12px}.launch h2{font-size:18px;margin:0 0 10px}
+#platforms{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}#platforms button{font-size:13px}
+.switch{margin-top:13px}.tools{gap:14px}.bar{font-size:12px;line-height:44px}.quizhead,.caption{font-size:12px}
+.choices{margin:15px 0 12px}.choices button{font-size:16px}#quiz h2{font-size:19px;margin:16px 0}
+footer{font-size:12px;gap:10px}.downloads{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#modes button{transition:none}}
+#codeBox{text-align:center}#codeImg{display:block;margin:15px auto 0;max-width:100%;height:auto}
+#steps{min-height:42px}.compare{display:block;text-align:center;margin-top:14px;font-size:13px;color:#456257}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+.explain article{border-top:2px solid #205e4a;padding-top:16px}
+.explain p{margin:10px 0}.sample{font-size:15px}#ready:not(:empty){padding:10px 12px;background:#e5f2df;border-radius:6px}
+.lite{white-space:nowrap}.tools{flex-wrap:wrap}
+@media(max-width:1020px){#platforms button{font-size:12px}.explain{gap:18px}}
+@media(max-width:760px){.explain{grid-template-columns:1fr}}
+@media(max-width:580px){
+.hero{padding-top:17px;gap:22px}.nav{min-height:55px}.brand{gap:6px;font-size:20px}nav{gap:12px;font-size:13px}
+#platforms button{line-height:1.18;min-height:39px;padding:4px 2px}#platforms button:nth-child(2){white-space:normal}
+#platforms button:nth-child(2){font-size:12px}
+.lead{line-height:1.5}.sample{min-height:0;font-size:14px;padding:10px;margin:6px 0}
+#steps{margin:8px 0;min-height:0;line-height:1.55}
+.switch{margin:9px 0}#go{padding:12px 6px;font-size:16px}
+#modes button{padding:8px 10px}.tools{margin-top:10px}.compare{margin-top:10px}
+.launch{padding:16px 12px}.wrap{width:91%}.line{padding:6px 10px}
+}
+@media(max-width:370px){.brand{font-size:17px}.brand img{width:25px}nav{gap:8px}.line{padding:5px 8px}#modes small{font-size:11px}#modes button{padding:7px}.inline{font-size:13px}}
+#note{pointer-events:none}@media(max-width:580px){#note{top:12px;bottom:auto}}
+/* V1.4 | match the paper, pine and sunflower colors of the supplied film */
+.hero{padding:42px 0 64px;align-items:center}
+.lead{max-width:460px}.watch,.topbar,.still,.pasteDemo{display:flex;align-items:center}
+.watch{gap:14px;text-align:left;margin:20px 0 8px;border:1px solid #b4c6af;border-radius:14px;padding:6px 18px 6px 6px;width:100%;background:#fffef9;line-height:1.6}
+.still{border-radius:10px;width:100px;background:radial-gradient(#346851 1px,transparent 1px) 0 0/11px 11px,#103f31;padding:4px 8px}
+.still svg{width:100%}.watch:hover{border-color:#16583f;box-shadow:0 3px #16583f20}
+.watch small,.hints small{display:block;color:#4b675e;font-size:14px}.arrow{margin-left:auto;font-size:22px}
+#modes{margin-top:18px;gap:11px}#modes button{padding:14px 16px}
+#modes button:before{display:none}#modes [aria-pressed=true]:after{top:10px;right:10px;font-size:12px;width:19px;height:19px}
+.launch .eyebrow{letter-spacing:.5px;line-height:1.5;margin:0 0 10px;max-width:88%}
+#platforms,#extras{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#extras button,#platforms button{padding:10px 2px;border:1px solid #b6c7bb;border-radius:10px;background:white;font-weight:650;font-size:15px;line-height:1.35}
+#extras [aria-pressed=true],#platforms [aria-pressed=true]{background:#16583f;color:white;border-color:#16583f}
+#more{display:block;font-size:14px;margin:10px auto;color:#32604d;padding:2px 5px}
+#extras{margin:10px 0}#extras button{font-size:13px}
+#steps{min-height:0;font-size:14px}.tools{gap:12px 20px}
+#player,#after{background:#fffef9;max-height:94dvh;padding:20px}
+#player{width:min(92%,400px);padding:12px 16px 14px}
+.topbar{justify-content:space-between;gap:12px}
+.topbar button,summary{font-size:14px;cursor:pointer;padding:7px 0;font-weight:600}
+video{display:block;max-height:65vh;max-height:65dvh;width:100%;aspect-ratio:9/16;object-fit:contain;background:#0c3026;border-radius:10px;margin:6px auto}
+#resume,#launch{width:100%}#resume{padding:8px}
+#words ol{font-size:14px;margin:0 0 10px;padding-left:22px}
+#after{width:min(94%,440px)}#after h2{font-size:23px;margin-top:15px}
+.hints{list-style:none;padding:0;counter-reset:item}
+.hints li{position:relative;padding-left:34px;margin:12px 0}
+.hints li:before{counter-increment:item;content:counter(item);position:absolute;left:0;top:2px;background:#ffdf81;border-radius:50%;width:24px;height:24px;text-align:center;font:bold 14px/24px Arial}
+.pasteDemo{border:1px solid #8fac9c;background:white;padding:9px 11px;font-size:13px;margin:47px 0 19px;border-radius:12px;position:relative;color:#425b52}
+.pasteDemo span{position:absolute;top:-34px;left:16px;background:#152e27;color:white;padding:3px 13px;border-radius:7px}
+.pasteDemo span:after{content:'';position:absolute;bottom:-5px;left:22px;border:6px solid transparent;border-top-color:#152e27;border-bottom:0}
+.pasteDemo b{margin-left:auto;background:#16583f;color:white;line-height:26px;width:26px;flex-shrink:0;text-align:center;border-radius:50%}
+#ready{text-align:center;font-size:14px;margin-top:14px}#player::backdrop,#after::backdrop{background:#0b271ec7}
+@media(max-width:880px){.hero{padding:22px 0 38px}.watch{margin-top:12px}#modes button{padding:12px}.still{width:75px}.launch{scroll-margin-top:6px}}
+@media(max-width:580px){.watch{padding:5px 10px 5px 5px;gap:10px;font-size:15px}.watch small{font-size:12px}.still{width:68px;padding:4px}.launch .eyebrow{font-size:12px;margin-bottom:5px}
+#modes{gap:8px;margin-top:12px}#modes button{padding:9px 11px;font-size:16px}#modes small{font-size:12px}#modes [aria-pressed=true]:after{top:7px;right:6px}
+#platforms button{font-size:14px}#more{margin:6px auto}.tools{gap:10px 14px;font-size:13px}.hero{padding-top:15px}.switch button{font-size:14px}}
+@media(max-width:370px){.arrow{display:none}.watch{font-size:14px}.still{width:54px}#modes button{font-size:14px;padding:9px 7px}#modes small{font-size:11px}#modes [aria-pressed=true]:after{width:16px;height:16px}.tools{font-size:12px;gap:9px}}</style></head>
 <body id="top">
 <header><div class="wrap nav"><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiMxNjU4M2YiLz48cGF0aCBmaWxsPSIjZmZkYzc0IiBkPSJtNyAyMiAzMy0xMy0xMSAzMS03LTEyIDExLTEyLTE0IDEweiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0xOCAyNyA1IDQtNSA1eiIvPjwvc3ZnPg==" width="38" height="38" alt="">ExamPilot</a>
-<nav><a class="lite" href="lite.html">纯文字版</a><a href="#downloads">安装 Skill</a><button id="share" class="line">分享链接</button></nav></div></header>
+<nav><a class="lite" href="lite.html">纯文字版</a><a href="#downloads">安装与下载</a><button id="share" class="line">分享链接</button></nav></div></header>
 <main><section class="wrap hero" id="start">
-<div class="intro"><p class="eyebrow"><i></i> 期末复习助手　/　V1.3</p>
+<div class="intro"><p class="eyebrow"><i></i> 期末复习助手　/　第一步</p>
 <h1>今天想<span>怎么复习？<svg viewBox="0 0 430 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q183 -4 425 10Q235 4 49 17" fill="#f9c24c"/></svg></span></h1>
-<p class="lead">选任务，复制到常用 AI。手机豆包也能学，无需安装。</p>
+<p class="lead">选个任务，我们帮你写好提问。到常用的 AI 里粘贴、发送，就能开始学。</p>
+<button class="watch" id="watch" aria-haspopup="dialog"><span class="still"><svg viewBox="0 0 92 62" aria-hidden="true"><path d="M40 12 17 46 M40 12 71 42" fill="none" stroke="#baead0" stroke-width="2"/><circle cx="17" cy="46" r="10" fill="#85dbb4"/><circle cx="40" cy="12" r="10" fill="#ffe082"/><circle cx="71" cy="42" r="11" fill="#f6fff6"/><path d="M68 36v12l9-6z" fill="#16583f"/></svg></span><span><b>第一次用？看 34 秒演示</b><small>从选任务，到发出第一条消息</small></span><span class="arrow">↗</span></button>
 <div id="modes" role="group" aria-label="选择复习功能"></div>
-<a class="inline trial" href="#practice">先体验一道图解题 ↓</a></div>
-<div class="pad launch">
+<a class="inline trial" href="#practice">先在这里练一道题 ↓</a></div>
+<div class="pad launch" id="choose">
 <svg class="clip" viewBox="0 0 39 90" aria-hidden="true"><path d="M32 22v46a13 13 0 0 1-26 0V14a9 9 0 0 1 18 0v49a5 5 0 0 1-10 0V27" stroke="#26634e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-<h2>把指令带到哪个 AI？</h2>
-<div id="platforms" role="group" aria-label="选择 AI 平台"></div>
+
+<p class="eyebrow">第二步　/　<span id="chosen"></span></p>
+<h2>你平时用哪个 AI？</h2>
+<div id="platforms" role="group" aria-label="常用 AI"></div>
+<button id="more" aria-expanded="false" aria-controls="extras">更多 AI 和桌面工具 ＋</button>
+<div id="extras" hidden role="group" aria-label="更多平台"></div>
 <div class="switch" role="group" aria-label="资料来源"><button id="demo" aria-pressed="true">用例题试试</button><button id="own" aria-pressed="false">用我的资料</button></div>
 <div id="custom" hidden>
 <label for="course">科目或考点 <small>选填</small></label>
@@ -31,12 +157,23 @@
 </div>
 <div id="sample" class="sample" hidden></div>
 <p id="steps"></p>
-<button class="primary" id="go">复制并打开 DeepSeek ↗</button>
-<div class="tools"><button id="copy">只复制指令</button><button id="view">预览完整指令</button></div>
-<div role="status" id="ready"></div>
-<a href="#downloads" class="compare">粘贴指令和安装 Skill 有什么区别？ ↓</a>
-<noscript>请启用 JavaScript，或在下方下载通用教学指令。</noscript>
+
+<button class="primary" id="go">复制提问，看下一步 →</button>
+<div class="tools"><button id="view">预览提问</button><button id="copy">只复制</button><button id="fast">复制并打开 ↗</button></div>
+<noscript>请启用 JavaScript，或下载下方的通用教学指令。</noscript>
 </div></section>
+<dialog id="player" aria-labelledby="movieTitle"><div class="topbar"><h3 id="movieTitle">跟着做一遍</h3><button id="dismiss">关闭 ✕</button></div>
+<video id="film" controls playsinline preload="none" aria-label="用手机复制提问、粘贴和发送的操作演示"></video>
+<p id="unavailable" hidden>视频未能加载，按下面的步骤也能开始。</p>
+<details id="words"><summary>看文字步骤</summary><ol><li>选复习任务和 AI，点「复制提问」。</li><li>打开 AI 新对话。手机长按输入框选「粘贴」，电脑按 Ctrl + V，Mac 按 ⌘ + V。</li><li>例题已附好，直接发送。用自己的资料时，先附课件或粘贴题目再发送。</li></ol></details>
+<button id="resume" class="primary">我来试试 →</button></dialog>
+<dialog id="after" aria-labelledby="afterTitle"><div class="topbar"><span class="eyebrow">第三步　/　粘贴并发送</span><button id="back">返回 ✕</button></div>
+<h2 id="afterTitle">已复制，不用重新打字</h2>
+<ol class="hints"><li id="to"></li><li>长按聊天输入框，选「粘贴」。<small>电脑按 Ctrl + V，Mac 按 ⌘ + V。</small></li><li id="send"></li></ol>
+<div class="pasteDemo" aria-hidden="true"><span>粘贴</span>请用中文担任我的期末复习导师…<b>↑</b></div>
+<a class="primary" id="launch" rel="noreferrer"></a>
+<div class="tools"><button id="again">重新复制</button><button id="watchPaste">看粘贴演示 ▶</button></div>
+<div role="status" id="ready"></div></dialog>
 <div class="tint"><section class="wrap practice" id="practice">
 <div><p class="eyebrow"><i></i> 试一题　/　财务分析</p>
 <h2>看懂了，<br>真的会做了吗？</h2>
@@ -53,7 +190,7 @@
 <noscript>请启用 JavaScript 体验练习，或直接下载下方的教学指令。</noscript>
 </div></section></div>
 <section id="downloads" class="wrap section">
-<p class="eyebrow"><i></i> 可选安装　/　离线使用</p>
+<p class="eyebrow"><i></i> 高级选项　/　Skill 安装包 V1.3</p>
 <h2>复制和安装怎么选？</h2>
 <div class="explain">
 <article><h3>想在手机或电脑上马上学</h3><p>选上面的任务，复制整段指令到新对话。豆包、DeepSeek、Harness 等都能用这种方式。AI 根据文字讲题，不会因此装上 Skill。换新对话时重新粘贴。</p><a class="inline" href="#start">回到免安装学习 ↑</a></article>
@@ -65,13 +202,13 @@
 <a href="downloads/university-exam-tutor-v1.3.zip" download>独立 Skill 包 ↓</a>
 <a href="downloads/ExamPilot-ChatGPT-v1.3.zip" download>ChatGPT 插件包 ↓</a>
 <a href="downloads/ExamPilot.txt" download>通用教学指令 TXT ↓</a>
-<a href="downloads/ExamPilot-Offline-v1.3.html" download>单文件离线版 ↓</a>
+<a href="downloads/ExamPilot-Offline-v1.4.html" download>单文件离线版 ↓</a>
 </div>
 <p class="small">选项和输入仅用于在本页拼出指令。网页不读取 AI 对话，也不会替你发送内容。请在目标平台自行附上已脱敏的课件。本页无需注册、付费或输入账号密码。若看到风险提示，请停止访问并向邀请人反馈。</p>
 </section></main>
-<footer class="wrap"><span>ExamPilot　/　V1.3</span><button id="showQR">分享二维码</button><a href="https://github.com/Rookie-developer-pc/ExamPilot">GitHub ↗</a><a href="https://github.com/Rookie-developer-pc/ExamPilot/blob/main/platforms/README.md">使用指南 ↗</a></footer>
+<footer class="wrap"><span>ExamPilot　/　V1.4</span><button id="showQR">分享二维码</button><a href="https://github.com/Rookie-developer-pc/ExamPilot">GitHub ↗</a><a href="https://github.com/Rookie-developer-pc/ExamPilot/blob/main/platforms/README.md">使用指南 ↗</a></footer>
 <div id="note" role="status" hidden></div>
-<dialog id="fallback"><h3 id="dialogTitle">预览完整指令</h3><p id="help"></p><textarea id="manual" aria-label="待复制文字" rows="9" readonly></textarea><div class="tools"><button class="primary" id="close">返回</button><a class="inline" id="open" rel="noreferrer">打开平台 ↗</a></div></dialog>
+<dialog id="fallback"><h3 id="dialogTitle">预览提问</h3><p id="help"></p><textarea id="manual" aria-label="待复制文字" rows="9" readonly></textarea><div class="tools"><button class="primary" id="close">返回</button><a class="inline" id="open" rel="noreferrer">打开平台 ↗</a></div></dialog>
 <dialog id="codeBox"><h3>扫码打开 ExamPilot</h3><img id="codeImg" alt="试用页二维码" width="230" height="230"><p id="urlLabel"></p><div class="tools"><button class="primary" id="closeQR">返回</button><a class="inline" id="saveQR" href="ExamPilot-QR.png" download>保存二维码 ↓</a></div></dialog>
 <script>const publicUrl="https://rookie-developer-pc.github.io/ExamPilot/";
 const modes = [
@@ -156,50 +293,44 @@ const clients = [
 ['WorkBuddy',null,'直接粘贴到 WorkBuddy 新对话。长期使用可在下方安装专用包。'],
 ['Codex',null,'打开 Codex，在新会话粘贴发送。无需安装 Skill。']
 ];
-let mode=0, platform=location.hash==='#harness'?1:0, demo=true;
+const situations=['这章没听懂','复习没头绪','想测测水平','想做模拟卷','总错同类题','明天就考试'];
+const main=[0,2,3,4],others=[1,5,6,7,8];
+let mode=0,platform=0,demo=true;
 const drafts=modes.map(()=>'');
-function selectGroup(id,items,choose){
-items.forEach(([title,desc],i)=>{
-const button=document.createElement('button');
-button.textContent=title;
-if(id==='modes'){
-const small=document.createElement('small');
-small.textContent=desc;
-button.appendChild(small);
+function addButton(group,title,info,fn){
+const b=document.createElement('button');
+b.textContent=title;
+if(info){const sm=document.createElement('small');sm.textContent=info;b.append(sm);}
+b.onclick=fn;$(group).append(b);
 }
-button.onclick=()=>{choose(i);refresh();};
-$(id).appendChild(button);
-});
+situations.forEach((v,i)=>addButton('modes',v,modes[i][0]+' · '+['从头讲','排时间','逐题练','按分值','找错因','抓重点'][i],()=>{
+drafts[mode]=$('context').value;mode=i;$('context').value=drafts[i];refresh();
+if(matchMedia('(max-width:880px)').matches)$('choose').scrollIntoView({block:'start'});
+}));
+function expand(open){
+$('extras').hidden=!open;$('more').setAttribute('aria-expanded',open);
+$('more').textContent=open?'收起更多平台 －':'更多 AI 和桌面工具 ＋';
 }
-selectGroup('platforms',clients,i=>platform=i);
-window.addEventListener('hashchange',()=>{
-if(location.hash==='#harness'){platform=1;refresh();$('platforms').scrollIntoView({block:'center'});}
+$('more').onclick=()=>{expand($('extras').hidden);};
+for(const i of [...main,...others]) addButton(main.includes(i)?'platforms':'extras',clients[i][0],null,()=>{
+platform=i;refresh();
 });
-selectGroup('modes',modes,i=>{
-drafts[mode]=$('context').value;
-mode=i;
-$('context').value=drafts[mode];
-});
+function mark(group,ids,selected){
+[...$(group).children].forEach((b,i)=>b.setAttribute('aria-pressed',ids[i]===selected));
+}
 function refresh(){
 $('note').hidden=true;
-const [name,url,tip]=clients[platform];
-const [, ,label,hint,,sample]=modes[mode];
-for(const [id,selected] of [['platforms',platform],['modes',mode]]){
-[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
-}
-$('own').setAttribute('aria-pressed',!demo);
-$('demo').setAttribute('aria-pressed',demo);
-$('custom').hidden=demo;
-$('contextLabel').textContent=label+'（选填）';
-$('context').placeholder=hint;
-$('sample').hidden=!demo;
-$('sample').textContent=sample;
-$('copy').hidden=!url;
-$('steps').textContent=(tip||'网页版打开后粘贴发送。手机 App 可选「只复制指令」。')+(demo?'':'请另附材料。');
-$('go').textContent=url?'复制并打开 '+name+' ↗':'复制 '+name+' 指令';
-if(url)$('open').href=url;else $('open').removeAttribute('href');
-$('open').textContent='打开 '+name+' ↗';
-$('ready').textContent='';
+const [name,url]=clients[platform];
+$('chosen').textContent=modes[mode][0]+' · '+name;
+mark('modes',modes.map((_,i)=>i),mode);mark('platforms',main,platform);mark('extras',others,platform);
+$('own').setAttribute('aria-pressed',!demo);$('demo').setAttribute('aria-pressed',demo);
+$('custom').hidden=demo;$('sample').hidden=!demo;
+$('contextLabel').textContent=modes[mode][2]+'（选填）';$('context').placeholder=modes[mode][3];
+$('sample').textContent=modes[mode][5];
+$('steps').textContent=(demo?'例题已写进提问。':'稍后在 AI 里附上课件或题目。')+'复制后，请到 '+name+(url?'':' 桌面端')+' 粘贴、发送。';
+$('fast').hidden=!url;$('launch').hidden=!url;
+if(url){$('launch').href=url;$('launch').textContent='打开 '+name+' 网页版 ↗';}
+else $('launch').removeAttribute('href');
 }
 $('own').onclick=()=>{demo=false;refresh();};
 $('demo').onclick=()=>{demo=true;refresh();};
@@ -214,38 +345,56 @@ timer=setTimeout(()=>$('note').hidden=true,2800);
 }
 function preview(text,success,link){
 $('manual').value=text;
-$('dialogTitle').textContent=success?'预览完整指令':'请手动复制';
-$('help').textContent=success?'长按或全选下方文字即可复制。也可返回后点绿色按钮。':'浏览器未允许自动复制，请长按或全选复制。';
+$('dialogTitle').textContent=success?'预览提问':'请手动复制';
+$('help').textContent=success?'长按或全选下方文字即可复制。也可返回后点绿色按钮。':'复制受限，请长按下方文字并全选复制。回到 AI 新对话，粘贴后发送。';
 $('open').hidden=!link;
 $('fallback').showModal();
 if(!success){$('manual').focus();$('manual').select();$('manual').setSelectionRange(0,text.length);}
 }
 $('close').onclick=()=>$('fallback').close();
 $('view').onclick=()=>preview(compose(),true,false);
-async function copy(start){
-const text=compose(), [name,url]=clients[platform];
-$('go').disabled=$('copy').disabled=true;
-try{
-await navigator.clipboard.writeText(text);
-}catch{
-preview(text,false,!!url);
-if(url)$('open').href=url;
-$('open').textContent='打开 '+name+' ↗';
+function showNext(){
+const [name,url]=clients[platform];
+$('to').textContent='打开 '+name+(url?'':' 桌面端')+'，新建对话。';
+$('send').textContent=demo?'已附例题，直接点发送。':'附上已脱敏的课件或粘贴题目，再点发送。';
+$('ready').textContent=url?'用手机 App？直接切换过去即可。':'无需安装 Skill，也不用输入“调用插件”。';
+if(!$('after').open)$('after').showModal();
+}
+async function copy(action){
+const text=compose(),url=clients[platform][1];
+try{await navigator.clipboard.writeText(text);}catch{
+$('after').close();preview(text,false,!!url);
+if(url){$('open').href=url;$('open').textContent='打开 '+clients[platform][0]+' ↗';}
 return;
-}finally{
-$('go').disabled=$('copy').disabled=false;
 }
-notice('已复制，在 '+name+' 粘贴发送');
-if(!url) $('ready').textContent='已复制。请切换到 '+name+' → 新会话 → 粘贴并发送。';
-if(start&&url){
-const retry=document.createElement('a');
-retry.href=url;retry.textContent='没有跳转？手动打开 '+name+' ↗';
-retry.className='inline';$('ready').replaceChildren(retry);
-window.location.assign(url);
+if(action==='fast'&&url){window.location.assign(url);return;}
+if(action==='only'){notice('已复制，请在 '+clients[platform][0]+' 新对话中粘贴发送');return;}
+if(action==='again'){$('ready').textContent='已重新复制，可以去粘贴了。';return;}
+showNext();
 }
+$('back').onclick=()=>$('after').close();
+$('go').onclick=()=>copy('guide');
+$('again').onclick=()=>copy('again');
+$('copy').onclick=()=>copy('only');
+$('fast').onclick=()=>copy('fast');
+function playGuide(at){
+const v=$('film');
+$('player').showModal();$('unavailable').hidden=true;$('words').open=false;
+if(!v.hasAttribute('src'))v.src='guide-v1.4.mp4';
+v.currentTime=at;
+v.play().catch(e=>{if(e.name==='NotSupportedError')v.onerror();});
 }
-$('go').onclick=()=>copy(true);
-$('copy').onclick=()=>copy(false);
+$('film').onerror=()=>{$('unavailable').hidden=false;$('words').open=true;};
+$('watch').onclick=()=>playGuide(0);
+$('watchPaste').onclick=()=>playGuide(11);
+$('dismiss').onclick=$('resume').onclick=()=>$('player').close();
+$('player').onclose=()=>$('film').pause();
+function deepLink(){
+if(location.hash==='#harness'){platform=1;expand(true);refresh();$('choose').scrollIntoView({block:'start'});}
+if(location.hash==='#guide'&&!$('player').open)playGuide(0);
+}
+window.addEventListener('hashchange',deepLink);
+deepLink();
 $('share').onclick=async()=>{
 const msg='来试试 ExamPilot，选一个功能，复制到你常用的 AI 就能学。\n'+publicUrl;
 try{await navigator.clipboard.writeText(msg);notice('已复制分享链接');}
