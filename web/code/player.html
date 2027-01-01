@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';img-src blob: data:">
+<title>代码同步图解 · ExamPilot</title>
+<style>
+*{box-sizing:border-box}
+:root{--g:#13583e;--ink:#16392f;--border:#dae3dc;--mint:#e6f5eb;--yellow:#ffdf87;--blue:#dceaff;--mono:Consolas,"Courier New",monospace}
+body{margin:0 auto;background:#f4f6f1;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;padding:2vh 18px;max-width:1090px}
+header,.row,nav,.title,.bar{display:flex;align-items:center;gap:10px}
+header,.row,.bar{justify-content:space-between}
+header{margin:0 1px 14px}header b{letter-spacing:-.5px;font-size:20px}
+.logo{display:inline-grid;place-items:center;background:var(--g);color:var(--yellow);font:bold 15px var(--mono);width:35px;height:34px;border-radius:10px;margin-right:9px}
+button,select,.upload{font:inherit;border-radius:10px;color:var(--ink);background:white;border:1px solid #cfdad2;cursor:pointer;min-height:40px;padding:8px 14px;font-weight:600}
+button:hover,.upload:hover{border-color:var(--g);filter:brightness(.96)}
+:focus-visible{outline:3px solid #4290ea;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--g);color:white;border-color:var(--g)}
+main,dialog{background:white;border-radius:22px;border:1px solid var(--border);box-shadow:0 12px 42px #1c402709;padding:24px}
+h1,h2,p{margin:0}h1,h2{font-size:22px;line-height:1.35;overflow-wrap:anywhere}
+small,.muted,#scope{font-size:13px;color:#597067}
+#count{white-space:nowrap;font:600 15px var(--mono)}
+#seek{width:100%;margin:14px 0;accent-color:var(--g);cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+section{min-width:0}
+.bar{font-size:14px;font-weight:650;min-height:26px;margin-bottom:10px}
+#scope{max-width:72%;overflow:auto;white-space:nowrap;direction:rtl;font-family:var(--mono)}
+#scope bdi{direction:ltr}
+#listing{background:#f5f7f5;border:1px solid #e7ece8;border-radius:14px;height:clamp(340px,49vh,500px);overflow:auto;padding:9px 0}
+#lines{min-width:100%;width:max-content;font:14px/2.05 var(--mono);tab-size:4;color:#203c34;white-space:pre}
+.line{padding:0 16px 0 0;border-left:4px solid transparent}
+.line span{display:inline-block;width:40px;text-align:right;padding-right:12px;font-size:12px;color:#71837a;user-select:none}
+.line.active{background:var(--blue);border-color:#3779db;color:#124998}
+mark{border-radius:4px;background:#becffb;color:#103468;font-weight:bold}
+.key{color:#7659aa;font-weight:bold}
+#watch{display:flex;flex-direction:column;min-height:0}
+#state{max-height:clamp(204px,34vh,340px);overflow:auto;padding-bottom:6px;scroll-padding:6px}
+.cells{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cell{min-width:0;text-align:center}
+.cell small{font:13px/1.7 var(--mono);display:block;overflow-wrap:anywhere}
+.cell strong{display:flex;align-items:center;justify-content:center;font:600 22px/1.1 var(--mono);overflow-wrap:anywhere;min-height:50px;background:#f1f4f1;border-radius:10px;padding:7px 2px}
+.array strong{font-size:30px;min-height:68px}
+.read strong,.dot.read{background:var(--yellow);color:#664510}
+.write strong,.dot.write{background:#14854d;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 12px}
+#whyBox{margin-top:auto;border-radius:14px;background:#eaf5ed;padding:16px 18px;overflow-wrap:anywhere}
+#whyBox b{display:block;font-size:13px;color:var(--g);margin-bottom:5px}
+#why{font-weight:600;font-size:17px;max-height:6em;overflow:auto}
+#out{font:14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:white;background:var(--ink);border-radius:10px;padding:8px 12px;overflow:auto;max-height:86px;margin:0 0 10px}
+nav{margin-top:20px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:17px}
+#restart{margin-right:auto}
+footer{padding:14px 2px}
+dialog{width:min(710px,96%);max-height:95dvh;color:var(--ink)}
+dialog::backdrop{background:#0e29226b}
+label{display:block;font-weight:650;margin:12px 0 5px}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.samples button,.upload{font-size:13px;min-height:35px;padding:6px 9px;margin:0}
+textarea,input[type=text]{display:block;width:100%;border:1px solid #bccfc3;background:#fafbf8;font:14px/1.45 var(--mono);border-radius:9px;padding:10px;color:var(--ink)}
+textarea{height:30vh;white-space:pre;tab-size:4;resize:vertical}
+#error{color:#b13d19;margin-top:8px;font-weight:600;overflow-wrap:anywhere}
+#hint{padding-top:6px}
+#copyText{height:95px;white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ body{padding:10px 8px;font-size:14px}
+ main,dialog{padding:14px 12px;border-radius:16px}
+ header{margin:0 4px 10px}header b{font-size:17px}.logo{width:28px;height:28px;font-size:12px;margin-right:5px}
+ h1,h2{font-size:18px}
+ .grid{display:flex;flex-direction:column-reverse;gap:9px}
+ #listing{height:clamp(140px,27dvh,290px);padding:4px 0}
+ #lines{font-size:12px;line-height:2}
+ .line span{width:28px;padding-right:7px}
+ #state{max-height:23dvh;padding:0}
+ .bar{margin-bottom:4px;font-size:13px;min-height:20px}
+ .cells{margin-bottom:6px;gap:5px}
+ .cell strong,.array strong{min-height:34px;font-size:19px;padding:6px 1px}
+ .array strong{min-height:42px;font-size:23px}
+ .cell small{font-size:12px;line-height:1.5}
+ #seek{margin:6px 0}
+ #whyBox{padding:8px 10px}#whyBox b{margin:0;font-size:12px}#why{font-size:14px;max-height:4.8em}
+ #out{max-height:50px}
+ nav{gap:6px;margin-top:10px;padding-top:10px}
+ button,select{padding:7px 9px;min-height:38px;font-size:13px}
+ #restart{margin:0}#next{flex:1}
+ #save{margin-left:auto}#count{font-size:13px}
+ footer{padding:10px 4px}.wide{display:none}
+}
+</style>
+<header><b><span class="logo">&lt;/&gt;</span>ExamPilot <span class="muted wide">　代码同步图解</span></b><button id="edit">换代码 / 改输入</button></header>
+<main>
+<div class="row"><h1 id="title">代码同步图解</h1><span id="count"></span></div>
+<input type="range" id="seek" aria-label="跳到指定步骤" min="1" value="1">
+<div class="grid">
+<section><div class="bar">源代码<span id="scope"><bdi></bdi></span></div><div id="listing" tabindex="0"><div id="lines"></div></div></section>
+<section id="watch"><div class="bar">本步状态<small><i class="dot read"></i>读取<i class="dot write"></i>写入</small></div>
+<div id="state"></div><pre id="out" hidden></pre>
+<div id="whyBox" aria-live="polite"><b id="step"></b><p id="why"></p></div></section>
+</div>
+<nav><button id="prev">上一步</button><button id="next" class="primary">下一步 →</button><button id="restart">重来</button><button id="play">▶ 播放</button><select aria-label="播放速度" id="speed"><option value="3000">0.5×</option><option value="1500" selected>1×</option><option value="750">2×</option></select><button id="save">保存本步图片 ↓</button></nav>
+</main>
+<footer class="muted"><span id="mode"></span> · 在本页本地处理，不上传代码。<span class="wide">用 ← → 单步，空格播放或暂停。</span><br>蓝色标出本步语句，图中显示执行后的值。问号表示还没有赋值。</footer>
+<dialog id="editor"><div class="row"><h2>用自己的代码试试</h2><button id="close">取消</button></div>
+<div id="samples" class="samples"></div>
+<label for="src">粘贴完整 C 函数、程序或 AI 推演的 JSON</label>
+<textarea id="src" spellcheck="false" placeholder="粘贴后点击下方「生成图解」"></textarea>
+<label for="input">测试输入</label><input type="text" id="input" maxlength="1000" placeholder="如 5 2 4">
+<p id="hint" class="muted">有 main 时只填 scanf 读入的整数，没有就留空。单个函数先填数组，用分号隔开其余整数参数，如 5 2 4;3。仅长度参数 N 可省略。纯整数参数用空格隔开。</p>
+<p class="muted">支持常见 int 循环、判断、递归和一维数组。Python、Java 等可先复制讲解请求给 AI，再把返回的 JSON 粘贴到上方。</p>
+<div role="alert" id="error"></div>
+<nav><button id="generate" class="primary">生成图解 →</button><button id="ask">复制代码和讲解请求</button><label class="upload">打开文件<input type="file" id="file" accept=".c,.txt,.json,.py,.cpp,.java" hidden></label></nav>
+<p class="muted" id="status">只把允许分享的代码粘贴到 AI 对话中。点击示例会替换编辑框内容。</p>
+<textarea id="copyText" hidden readonly aria-label="手动复制"></textarea></dialog>
+<script>
+@@ENGINE@@
+@@VIEW@@
+</script></html>

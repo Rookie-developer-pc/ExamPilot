@@ -9,17 +9,18 @@ slug = 'university-exam-tutor'
 base = root / 'skills' / slug
 files = ['SKILL.md', 'agents/openai.yaml', 'references/exam.md', 'references/teaching.md',
          'references/progress.md', 'references/visuals.md', 'references/scoring.md',
-         'scripts/examcore.py', 'scripts/precedence.py', 'scripts/progress.py']
+         'scripts/examcore.py', 'scripts/precedence.py', 'scripts/progress.py',
+         'references/code.md', 'references/code.html', 'scripts/codewalk.py']
 native = {slug+'/'+p: (base/p).read_bytes() for p in files}
 manifest = (root/'platforms/ChatGPT/plugin.json').read_bytes()
-assert json.loads(manifest)['version'] == '1.3.0'
+assert json.loads(manifest)['version'] == '1.5.0'
 plugin = {'plugin.json': manifest, **{'skills/'+k:v for k,v in native.items()}}
 wb = (root/'platforms/WorkBuddy/header.md').read_text('utf8').strip()
 meta = yaml.safe_load(wb.split('---')[1])
 for key in ['display_name', 'display_name_en', 'description', 'description_zh',
             'description_en', 'author', 'examples_zh', 'examples_en']:
     assert meta[key], key
-assert meta['name'] == 'exampilot' and meta['version'] == '1.3.0'
+assert meta['name'] == 'exampilot' and meta['version'] == '1.5.0'
 body = (base/'SKILL.md').read_text('utf8').split('---',2)[2]
 body = re.sub(r'\[([^\]]+)\]\((references/[^)]+)\)', r'\1 @\2 ', body)
 workbuddy = {'exampilot/'+p:(base/p).read_bytes() for p in files
@@ -27,7 +28,7 @@ workbuddy = {'exampilot/'+p:(base/p).read_bytes() for p in files
 workbuddy['exampilot/SKILL.md'] = (wb+'\n'+body).encode()
 for path in re.findall(r'@((?:references|scripts)/[a-z.]+)',wb+body):
     assert 'exampilot/'+path in workbuddy
-assert set(re.findall(r'@references/([a-z]+).md',body)) == {'exam','progress','scoring','teaching','visuals'}
+assert set(re.findall(r'@references/([a-z]+).md',body)) == {'exam','progress','scoring','teaching','visuals','code'}
 assert all(p in wb for p in files if p.startswith('scripts/'))
 
 def emit(path, data):
@@ -39,7 +40,7 @@ def emit(path, data):
 
 downloads = root/'docs'/'downloads'
 for name, members in [(slug, native), ('ExamPilot-ChatGPT', plugin), ('ExamPilot-WorkBuddy', workbuddy)]:
-    path = root/'dist'/(name+'-v1.3.zip')
+    path = root/'dist'/(name+'-v1.5.zip')
     if '--build' in sys.argv and not path.exists():
         path.parent.mkdir(exist_ok=True)
         with ZipFile(path, 'x') as archive:

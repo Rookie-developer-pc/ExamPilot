@@ -1,3 +1,9 @@
+# ExamPilot V1.5 · 代码同步图解
+
+- [代码同步图解](https://exampilot.bot.cd/code.html) 支持更换 C 程序与输入、逐步高亮、回看、自动播放和保存本步图片。含冒泡排序、二分查找、递归和完整程序示例。
+- 首页、纯文字版、离线版均提供独立入口。无须登录或安装。普通聊天以逐行状态表讲解，能输出文件的 Skill 可交付独立 HTML。其他语言可用标明未执行的人工推演 JSON。
+- [适用范围与测试方法](web/v15/README.md) · [独立 Skill](dist/university-exam-tutor-v1.5.zip) · [WorkBuddy](dist/ExamPilot-WorkBuddy-v1.5.zip) · [ChatGPT](dist/ExamPilot-ChatGPT-v1.5.zip)
+
 # ExamPilot V1.4
 
 - [打开网站](https://exampilot.bot.cd/)或[看 34 秒演示](https://rookie-developer-pc.github.io/ExamPilot/#guide)。视频按需加载，附文字步骤。复制后可以从第 11 秒回看粘贴操作。

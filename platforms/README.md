@@ -22,7 +22,21 @@
 
 ## WorkBuddy 桌面端
 
-1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.3.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
+### 已经装过旧版
+
+打开 [固定下载入口](https://exampilot.bot.cd/#downloads) 或 [最新 GitHub 发布](https://github.com/Rookie-developer-pc/ExamPilot/releases/latest)，选择 WorkBuddy 专用 ZIP。旧版手动安装的包没有联网检查版本的逻辑，不能依靠在对话里引用技能更新。请先备份个人改动，再按下方步骤导入新版。若客户端提示同名，请按界面提供的更新选项操作。保留原包和个人改动，避免同时启用两份同名技能。
+
+### 在 WorkBuddy 里直接讲代码
+
+安装后新建对话，选中 ExamPilot，试发以下示例。
+
+> 请使用 ExamPilot 的随包资源，逐行讲解 int main(){int a[]={5,2,4};int t=a[0];a[0]=a[1];a[1]=t;return a[0];} 。生成一份可以单步、回退的离线 HTML，说明为什么中途数组出现两个 2。
+
+包内包括 references/code.html 和 scripts/codewalk.py。生成文件需要本地 Python 3 和工作目录写权限。没有 Python 时可直接在浏览器打开包内的 code.html，点「换代码 / 改输入」，粘贴上述代码并清空测试输入。确认数组从 [5,2,4] 变到 [2,2,4] 再到 [2,5,4]。播放器无需连接 ExamPilot 网站，WorkBuddy 对话本身仍受客户端模型和网络条件影响。没有文件工具时会用逐行状态表讲解。
+
+### 导入并试用
+
+1. 下载 [ExamPilot WorkBuddy 专用包](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.5.zip)。保持 ZIP 格式，勿选仓库源码或 ChatGPT 插件包。
 2. 在左侧「专家·技能·连接器」进入「技能」，选择「添加技能 → 上传技能」，选中 ZIP。到「已安装」检查 ExamPilot 是否启用。[官方导入说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
 3. 在新对话里选择 ExamPilot，发送「老师只考毛利率。收入 80 万元，成本 60 万元，毛利率等于毛利除以收入。选 1，从头讲，再给我一道题。」
 4. 应看到收入拆分、25% 的计算和一道不附答案的新题。再说「我猜是三分之一」，看它会不会结合新题核对分母。别把猜中的结果算作掌握。
@@ -46,11 +60,11 @@
 
 新建项目，在右上角的「项目设置」里展开「说明」或「项目指令」。粘贴[教学指令](ChatGPT/项目指令.txt)，保存后在项目里新建聊天。若只能使用普通聊天，按 DeepSeek 的文字流程操作。项目对话不会自动读取本地程序。[ChatGPT 项目说明](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.3.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
+另附 [ChatGPT 插件包](../dist/ExamPilot-ChatGPT-v1.5.zip)，仅供有插件 ZIP 导入入口的客户端试用。该包带有 plugin.json，未进行账号端安装验证。已经使用项目指令时无需重复导入。
 
 ## Claude 与 Kimi Work
 
-下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.3.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
+下载 [独立 Skill ZIP](../dist/university-exam-tutor-v1.5.zip)，保留内部目录。不要上传 GitHub 的整仓源码包。
 
 - **Claude**　若账号允许使用技能，在 Customize → Skills 中选择上传自定义技能，上传 ZIP 后启用。代码运行和文件工具受账号权限限制。[Claude 官方说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - **Kimi Work**　桌面端通过技能入口导入 ZIP 并启用。看不到技能上传入口时，先用通用对话方式。[Kimi 官方说明](https://www.kimi.com/features/skills)

@@ -4,11 +4,17 @@
 
 <p align="center"><strong>把一页课件变成一节能听懂、能动手、能查出错因的复习课。</strong></p>
 
-<p align="center"><a href="https://exampilot.bot.cd/"><strong>打开 ExamPilot ↗</strong></a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#guide">看 34 秒操作演示</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#practice">先练一道题</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.3.zip">下载 WorkBuddy 版</a>　·　<a href="platforms/README.md">安装指南</a></p>
+<p align="center"><a href="https://exampilot.bot.cd/"><strong>打开 ExamPilot ↗</strong></a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#guide">看 34 秒操作演示</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/#practice">先练一道题</a>　·　<a href="https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.5.zip">下载 WorkBuddy 版</a>　·　<a href="platforms/README.md">安装指南</a></p>
 
 [![六个复习任务，九个 AI 入口。点图开始。](docs/preview-v1.4.png)](https://rookie-developer-pc.github.io/ExamPilot/)
 
-[纯文字版](https://rookie-developer-pc.github.io/ExamPilot/lite.html)　·　[直接选 DeepSeek Harness](https://rookie-developer-pc.github.io/ExamPilot/#harness)　·　[可复制的教学文字](docs/downloads/ExamPilot-Chat-v1.3.txt)
+[纯文字版](https://rookie-developer-pc.github.io/ExamPilot/lite.html)　·　[直接选 DeepSeek Harness](https://rookie-developer-pc.github.io/ExamPilot/#harness)　·　[可复制的教学文字](docs/downloads/ExamPilot-Chat-v1.5.txt)
+
+## 代码题怎么读 · V1.5
+
+[在线打开代码同步图解](https://exampilot.bot.cd/code.html) 或下载 [单文件播放器](docs/code.html)，点「下一步」走到第 9 步。数组变成了 [2, 2, 4]，原来的 5 去了哪里？看一眼 temp，再走一步就能看见它回到数组。点「换代码 / 改输入」可以换成自己的完整 C 程序。
+
+支持常见整数运算、一维数组、循环和递归。其他语言可以导入人工推演，界面会标记未执行。[查看输入格式与使用限制](skills/university-exam-tutor/references/code.md) · [本地版安装包和测试方法](CHANGELOG.md)
 
 ## 三步开始，不用安装
 
@@ -16,9 +22,9 @@
 2. 点「复制提问，看下一步」。已经写好的提问会复制到剪贴板。打开 AI 的新对话，手机长按输入框选择「粘贴」，电脑按 Ctrl + V，Mac 按 ⌘ + V。
 3. 使用例题可直接发送。用自己的资料时，先在 AI 对话中附上一页脱敏课件或题目。找不到粘贴位置时，点「看粘贴演示」从第 11 秒开始看。
 
-[GitHub Pages 备用入口](https://rookie-developer-pc.github.io/ExamPilot/) · [直接看视频](https://rookie-developer-pc.github.io/ExamPilot/guide-v1.4.mp4) · 网页 V1.4 沿用 V1.3 的教学规则和安装包。
+[GitHub Pages 备用入口](https://rookie-developer-pc.github.io/ExamPilot/) · [直接看视频](https://rookie-developer-pc.github.io/ExamPilot/guide-v1.4.mp4) · 网页与三个安装包均为 V1.5。旧版 ZIP 用户请从 [安装与下载](https://exampilot.bot.cd/#downloads) 手动更新。
 
-网页免费，无需 API 密钥，不把输入放进跳转网址。第三方平台可能需要登录或有额度限制。浏览器不允许复制时可手动全选。若看到安全拦截，请停止访问，向邀请人反馈。网络不稳定时有[单文件离线版](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-Offline-v1.4.html)。离线可组装指令、练样题，在线 AI 对话仍需联网。
+网页免费，无需 API 密钥，不把输入放进跳转网址。第三方平台可能需要登录或有额度限制。浏览器不允许复制时可手动全选。若看到安全拦截，请停止访问，向邀请人反馈。网络不稳定时有[单文件离线版](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-Offline-v1.5.html)。离线可组装指令、练样题，在线 AI 对话仍需联网。
 
 ## 明天考试，今晚只剩 35 分钟
 
@@ -69,14 +75,14 @@
 | 平台 | 推荐用法 | 本次验证范围 |
 | --- | --- | --- |
 | DeepSeek Harness | 选择专用入口，在新对话里粘贴整段。不要只发「调用 ExamPilot」 | 免安装指令已测，真实模型表现待测 |
-| WorkBuddy | [专用 ZIP](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.3.zip) → 技能 → 添加技能 → 上传技能 | 包结构、绘图、核分与进度脚本已验，客户端导入待验证 |
+| WorkBuddy | [专用 ZIP](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot-WorkBuddy-v1.5.zip) → 技能 → 添加技能 → 上传技能 | 已从本机技能目录生成离线图解。上传入口以客户端为准 |
 | ChatGPT | 在项目「说明」粘贴[教学指令](platforms/ChatGPT/项目指令.txt) | 教学指令已试用，另附插件包 |
 | DeepSeek、豆包、Kimi | 新对话先发通用指令和课堂笔记 | 网页复制已验，模型表现待实测 |
 | Gemini | 保存为 Gem，或在新对话粘贴通用指令 | 网页复制已验，模型表现待实测 |
-| Claude、Kimi Work | 从技能入口导入[独立 Skill 包](https://rookie-developer-pc.github.io/ExamPilot/downloads/university-exam-tutor-v1.3.zip) | 包结构已验，客户端导入待验证 |
+| Claude、Kimi Work | 从技能入口导入[独立 Skill 包](https://rookie-developer-pc.github.io/ExamPilot/downloads/university-exam-tutor-v1.5.zip) | 包结构已验，客户端导入待验证 |
 | Codex | 安装 [university-exam-tutor](skills/university-exam-tutor)，用 `$university-exam-tutor` 调用 | 已试用，脚本通过本地测试 |
 
-[按平台查看完整步骤](platforms/README.md) · [下载通用教学指令](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot.txt) · [V1.4 发布说明](CHANGELOG.md)
+[按平台查看完整步骤](platforms/README.md) · [下载通用教学指令](https://rookie-developer-pc.github.io/ExamPilot/downloads/ExamPilot.txt) · [V1.5 发布说明](CHANGELOG.md)
 
 ## 想找朋友试用？
 
@@ -94,7 +100,7 @@
 
 - [本地工作台](docs/本地工作台.md) 可导入讲义、暂存答卷、核分并导出试卷。使用内置财务示例无需接入模型。常规自动组卷仅覆盖规则明确、各组等分且全答的题型。
 - [25 个测试场景](evaluation/25-cases.md) 可检查模型是否遵循教学流程。下列程序测试覆盖本地功能，不能替代不同平台的实际对话测试。
-- 在有 Playwright 和 Chromium 的 Node.js 环境运行 [V1.4 网页测试](web/v14/README.md)。发布包使用 `python tests/check_release.py --build` 生成，已有包只校验，不覆盖。
+- 在有 Playwright 和 Chromium 的 Node.js 环境运行 [V1.5 网页测试](web/v15/README.md)。发布包使用 `python tests/check_release.py --build` 生成，已有包只校验，不覆盖。
 
 使用 Python 3.11 或更新版本在仓库根目录运行。网页维护与打包详见 [发布说明](web/README.md)。
 
